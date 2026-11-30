@@ -103,6 +103,14 @@ const ICONS: Record<IconName, ReactNode> = {
       <path d="M7.2 11.6h3.6" />
     </>
   ),
+  // Three plates stacked, the top one half lifted: a Stapel.
+  stack: (
+    <>
+      <path d="M12 2.5 3.5 7l8.5 4.5L20.5 7 12 2.5z" />
+      <path d="m3.5 11.5 8.5 4.5 8.5-4.5" />
+      <path d="m3.5 16 8.5 4.5L20.5 16" />
+    </>
+  ),
 
   // --- things a question is about ------------------------------------------
   bulb: (

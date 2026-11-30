@@ -1558,6 +1558,175 @@
       },
       "rulesExampleKueche": "Recipe for {{for}}, cooked for {{cookingFor}}: factor {{factor}} — every ingredient × {{factor}}.",
       "rulesExampleKuechePans": "More pans, less time: pans × minutes stays the same."
+    },
+    "datenstrukturen": {
+      "title": "Linear Data Structures",
+      "description": "Queue, stack and list: who goes next? Predict runs, master the edge cases, and race the playground against the clock.",
+      "settings": {
+        "combined": "Include combined cases (two stacks / two queues)",
+        "structures": "Structures",
+        "structureStapel": "Stack",
+        "structureSchlange": "Queue",
+        "structureListe": "List",
+        "edgeCases": "Include edge cases (empty structure, no access)",
+        "eventsPerRound": "Events per round"
+      },
+      "choice": {
+        "schlange": "Queue (FIFO)",
+        "stapel": "Stack (LIFO)",
+        "liste": "List",
+        "zweiSchlangen": "Two queues",
+        "zweiStapel": "Two stacks"
+      },
+      "situations": {
+        "serverAnfragen": "A web server answers requests in the order they arrive.",
+        "drucker": "A printer on the school network receives jobs from several computers.",
+        "netzwerkpakete": "Data packets should arrive in the order they were sent.",
+        "arztpraxis": "A doctor's office calls patients in the order they arrived.",
+        "callcenter": "In a call center, calls are answered in the order they come in.",
+        "drucker3d": "A 3D printer works through print jobs one after another — the first job is printed first.",
+        "rueckgaengig": "The undo function of a drawing program reverses the last change first.",
+        "zurueckKnopf": "A browser's back button leads to the most recently visited page.",
+        "klammerpruefung": "Bracket checking keeps track of the still-open brackets.",
+        "methodenaufrufe": "The call stack keeps track of where to jump back to after a method call.",
+        "bewerbungen": "An HR department works through a pile of applications from the top.",
+        "labyrinth": "A maze is searched by following the most recently entered path first (depth-first).",
+        "nachrichtenverlauf": "In a message history you want to browse, delete and insert at any position.",
+        "agTeilnehmer": "Someone should be insertable at any position in a club's member list at any time.",
+        "playlist": "In a playlist you can skip, delete and reorder songs.",
+        "bestenliste": "A leaderboard inserts new results at the right position.",
+        "browserVorwaerts": "A browser has a back and a forward button for the visited pages.",
+        "notaufnahme": "In an emergency room, emergencies are always treated first, everyone else in order of arrival."
+      },
+      "why": {
+        "situations": {
+          "serverAnfragen": "Who arrives first is answered first — FIFO.",
+          "drucker": "Who prints first gets their sheet first — FIFO.",
+          "netzwerkpakete": "Order of arrival is order of delivery — FIFO.",
+          "arztpraxis": "Called in order of arrival — FIFO.",
+          "callcenter": "Answered in order of arrival — FIFO.",
+          "drucker3d": "The first job is printed first — FIFO.",
+          "rueckgaengig": "The most recent change is undone first — LIFO.",
+          "zurueckKnopf": "Back to the most recently visited page — LIFO.",
+          "klammerpruefung": "The most recently opened bracket must be closed first — LIFO.",
+          "methodenaufrufe": "The last thing begun must be finished first — LIFO.",
+          "bewerbungen": "Always the top application — LIFO (and not fair).",
+          "labyrinth": "The most recently entered path is followed first — LIFO, depth-first search.",
+          "nachrichtenverlauf": "Browse, delete and insert at any position — access to the selected element.",
+          "agTeilnehmer": "Insert at any position — the list.",
+          "playlist": "Skip is next, delete is remove, reordering needs insert at any position — the list.",
+          "bestenliste": "Insert at the right position — insert at any position, the list.",
+          "browserVorwaerts": "Back and forward stacks: every visited page goes on a stack — two stacks.",
+          "notaufnahme": "Emergencies first, everyone else in order of arrival — two queues, the emergency queue first."
+        },
+        "grenzfall": {
+          "stapelTopLeer": "top() on the empty stack returns null — the documentation says so explicitly.",
+          "stapelPopLeer": "pop() on the empty stack does nothing.",
+          "stapelPushNull": "push(null) puts nothing on — null is not a valid element.",
+          "stapelTopNachPop": "pop() lifts off the top element, the one below is on top now — LIFO.",
+          "schlangeFrontLeer": "front() on the empty queue returns null.",
+          "schlangeDequeueLeer": "dequeue() on the empty queue does nothing.",
+          "schlangeDequeueReihenfolge": "dequeue() removes the front element — FIFO.",
+          "listeGetContentOhneZugriff": "Without a current element, getContent() returns null.",
+          "listeInsertOhneZugriff": "Not empty, but no current element: insert() does nothing. Only append() adds at the end.",
+          "listeInsertLeer": "Into the empty list insert() does insert — but current stays null, hasAccess() is false.",
+          "listeRemoveNachfolger": "remove() deletes the current element; the successor becomes current.",
+          "listeNextAmEnde": "next() past the last element: afterwards there is no current element, hasAccess() is false."
+        }
+      },
+      "grenzfall": {
+        "prompt": {
+          "topLeer": "The stack is empty. What does the call return?",
+          "popLeer": "The stack is empty. What does the call do?",
+          "pushNull": "Anna is on the stack. What does the call do?",
+          "topNachPop": "A and B are on the stack, B on top. pop() has run. What does the call return?",
+          "frontLeer": "The queue is empty. What does the call return?",
+          "dequeueLeer": "The queue is empty. What does the call do?",
+          "dequeueReihenfolge": "A and B are in the queue, A at the front. What does the call do?",
+          "getContentOhneZugriff": "The list holds Anna and Ben, there is no current element. What does the call return?",
+          "insertOhneZugriff": "The list holds Anna and Ben, there is no current element. What does the call do?",
+          "insertLeer": "The list is empty. What does the call do?",
+          "removeNachfolger": "The list holds A, B, C; B is current. What does the call do?",
+          "nextAmEnde": "The list holds only A; toFirst() and next() have run. What does the call return?"
+        },
+        "opt": {
+          "null": "null",
+          "nichtsLeer": "Nothing — the structure stays empty",
+          "nichtsKeinZugriff": "Nothing — there is no current element",
+          "exception": "An exception",
+          "true": "true",
+          "false": "false",
+          "letztesEntfernt": "The most recently removed element",
+          "oberstesGeliefert": "The top element is returned",
+          "vorderstesGeliefert": "The front element is returned",
+          "aEntfernt": "A is removed",
+          "bEntfernt": "B is removed",
+          "nullOben": "null ends up on top of the stack",
+          "cemVorAnna": "Cem is inserted before Anna",
+          "cemAnsEnde": "Cem is appended at the end",
+          "drinKeinZugriff": "Anna is in, but hasAccess() is false",
+          "drinUndAktuell": "Anna is in and is the current element",
+          "bWegCaktuell": "B is removed, C becomes current",
+          "bWegKeinZugriff": "B is removed, afterwards hasAccess() is false",
+          "aWeg": "A is removed"
+        }
+      },
+      "stages": {
+        "wahl": {
+          "name": "Which structure fits?",
+          "summary": "Who goes next — queue, stack or list?",
+          "rules": "For {{questionsPerRound}} situations, decide which linear data structure fits. The guiding question: who goes next — the first, the last, or the one I pick? You have {{duration}} seconds."
+        },
+        "ablauf": {
+          "name": "Trace the run",
+          "summary": "Run operations on a stack, queue or list in your head",
+          "rules": "For {{questionsPerRound}} short programs, predict what they print when working on a linear data structure. Follow the operations step by step — with a list, don't forget the current element. You have {{duration}} seconds."
+        },
+        "grenzfaelle": {
+          "name": "Edge cases",
+          "summary": "top() on the empty stack, insert() without access — what happens?",
+          "rules": "For {{questionsPerRound}} edge cases, decide what the one call does. The documentation of the exam classes is the rulebook: null instead of an exception, no effect instead of an error. You have {{duration}} seconds."
+        },
+        "spielwiese": {
+          "name": "Playground",
+          "summary": "Quick pick: what do top() and front() return now?",
+          "rules": "For {{eventsPerRound}} short operation sequences on a stack or queue, tap what top() or front() returns at the end. The other end of the structure is the classic trap — LIFO vs FIFO. The faster, the more points. You have {{duration}} seconds."
+        }
+      },
+      "wahlPrompt": "Which structure fits? Justify with the access rule.",
+      "askOutput": "What does the program print?",
+      "answerOne": "Your answer",
+      "answerSeveral": "All outputs, separated by spaces",
+      "answerHint_one": "The program prints one line.",
+      "answerHint_other": "The program prints {{count}} lines — write them in the right order.",
+      "ablaufOutput": "Output:",
+      "structureLabel": {
+        "stapel": "Stack",
+        "schlange": "Queue",
+        "liste": "List"
+      },
+      "empty": "empty",
+      "top": "↑ top = top()",
+      "front": "front = front() →",
+      "current": "↑ current element",
+      "spielwiese": {
+        "ask": {
+          "top": "What does {{variable}}.top() return now?",
+          "front": "What does {{variable}}.front() return now?"
+        }
+      },
+      "progress": "Event {{index}} / {{total}}",
+      "hits_one": "{{count}} hit",
+      "hits_other": "{{count}} hits",
+      "allDone": "All done — waiting for the others.",
+      "flashRight": "Correct: {{truth}}",
+      "flashWrong": "Wrong — it would have been: {{truth}}",
+      "summary": {
+        "hits": "Hits",
+        "misses": "Misses",
+        "streak": "Best streak",
+        "average": "On average"
+      }
     }
   },
   "settings": {

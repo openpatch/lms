@@ -21,6 +21,7 @@ export const ICON_NAMES = [
   "coffee",
   "mountain",
   "chip",
+  "stack",
   // things a question is about
   "bulb",
   "robot",

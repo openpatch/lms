@@ -13,6 +13,7 @@ import intuitionHandler from "./intuition";
 import spreadsheetHandler from "./spreadsheet";
 import rechnerHandler from "./rechner";
 import zuordnungHandler from "./zuordnung";
+import datenstrukturenHandler from "./datenstrukturen";
 
 /**
  * Server-side game handler registry.
@@ -33,4 +34,5 @@ export const gameHandlers: Record<string, GameHandler> = {
   spreadsheet: spreadsheetHandler,
   rechner: rechnerHandler,
   zuordnung: zuordnungHandler,
+  datenstrukturen: datenstrukturenHandler,
 };

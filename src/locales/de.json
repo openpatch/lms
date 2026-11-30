@@ -1558,6 +1558,175 @@
       },
       "rulesExampleKueche": "Rezept für {{for}}, gekocht für {{cookingFor}}: Faktor {{factor}} — jede Zutat × {{factor}}.",
       "rulesExampleKuechePans": "Mehr Pfannen, weniger Zeit: Pfannen · Minuten bleibt gleich."
+    },
+    "datenstrukturen": {
+      "title": "Lineare Datenstrukturen",
+      "description": "Schlange, Stapel und Liste: Wer kommt als Nächstes dran? Abläufe vorhersagen, Grenzfälle meistern und die Spielwiese gegen die Uhr.",
+      "settings": {
+        "combined": "Auch kombinierte Fälle (zwei Stapel / zwei Schlangen)",
+        "structures": "Strukturen",
+        "structureStapel": "Stapel",
+        "structureSchlange": "Schlange",
+        "structureListe": "Liste",
+        "edgeCases": "Auch Grenzfälle (leere Struktur, kein Zugriff)",
+        "eventsPerRound": "Ereignisse pro Runde"
+      },
+      "choice": {
+        "schlange": "Warteschlange (FIFO)",
+        "stapel": "Stapel (LIFO)",
+        "liste": "Liste",
+        "zweiSchlangen": "Zwei Warteschlangen",
+        "zweiStapel": "Zwei Stapel"
+      },
+      "situations": {
+        "serverAnfragen": "Ein Webserver beantwortet Anfragen in der Reihenfolge, in der sie eingehen.",
+        "drucker": "Ein Drucker im Schulnetz bekommt Aufträge von mehreren Rechnern.",
+        "netzwerkpakete": "Datenpakete sollen in der Reihenfolge ankommen, in der sie abgeschickt wurden.",
+        "arztpraxis": "Eine Arztpraxis ruft Patientinnen und Patienten in der Reihenfolge ihrer Ankunft auf.",
+        "callcenter": "In einem Callcenter werden Anrufe in der Reihenfolge angenommen, in der sie eingehen.",
+        "drucker3d": "Ein 3D-Drucker arbeitet Druckaufträge nacheinander ab — der erste Auftrag wird zuerst gedruckt.",
+        "rueckgaengig": "Die Rückgängig-Funktion eines Zeichenprogramms nimmt die letzte Änderung zuerst zurück.",
+        "zurueckKnopf": "Der Zurück-Knopf eines Browsers führt zur zuletzt besuchten Seite.",
+        "klammerpruefung": "Bei der Klammerprüfung merkt man sich die noch offenen Klammern.",
+        "methodenaufrufe": "Der Aufrufstapel verwaltet, wohin nach einem Methodenaufruf zurückgesprungen wird.",
+        "bewerbungen": "Eine Personalabteilung bearbeitet einen Stapel Bewerbungen immer von oben.",
+        "labyrinth": "Ein Labyrinth wird so durchsucht, dass zuerst der zuletzt betretene Weg weiterverfolgt wird (Tiefensuche).",
+        "nachrichtenverlauf": "In einem Nachrichtenverlauf will man durchblättern, an beliebiger Stelle löschen und einfügen.",
+        "agTeilnehmer": "In die Teilnehmerliste einer AG soll jederzeit an beliebiger Stelle jemand eingefügt werden.",
+        "playlist": "In einer Playlist kann man Lieder überspringen, löschen und umsortieren.",
+        "bestenliste": "Eine Bestenliste sortiert neue Ergebnisse an der richtigen Stelle ein.",
+        "browserVorwaerts": "Ein Browser hat einen Zurück- und einen Vorwärts-Knopf für die besuchten Seiten.",
+        "notaufnahme": "In der Notaufnahme werden Notfälle immer zuerst behandelt, alle anderen nach Ankunft."
+      },
+      "why": {
+        "situations": {
+          "serverAnfragen": "Wer zuerst ankommt, wird zuerst beantwortet — FIFO.",
+          "drucker": "Wer zuerst druckt, bekommt zuerst sein Blatt — FIFO.",
+          "netzwerkpakete": "Reihenfolge der Ankunft ist die Reihenfolge der Zustellung — FIFO.",
+          "arztpraxis": "Aufruf in der Reihenfolge der Ankunft — FIFO.",
+          "callcenter": "Annahme in der Reihenfolge des Eingangs — FIFO.",
+          "drucker3d": "Der erste Auftrag wird zuerst gedruckt — FIFO.",
+          "rueckgaengig": "Die zuletzt gemachte Änderung wird zuerst zurückgenommen — LIFO.",
+          "zurueckKnopf": "Zur zuletzt besuchten Seite — LIFO.",
+          "klammerpruefung": "Die zuletzt geöffnete Klammer muss als Erste geschlossen werden — LIFO.",
+          "methodenaufrufe": "Das zuletzt Begonnene muss als Erstes abgeschlossen werden — LIFO.",
+          "bewerbungen": "Immer die oberste Bewerbung — LIFO (und nicht gerecht).",
+          "labyrinth": "Der zuletzt betretene Weg wird zuerst weiterverfolgt — LIFO, die Tiefensuche.",
+          "nachrichtenverlauf": "Durchblättern, löschen und einfügen an beliebiger Stelle — Zugriff auf das ausgewählte Element.",
+          "agTeilnehmer": "Einfügen an beliebiger Stelle — die Liste.",
+          "playlist": "Überspringen ist next, Löschen ist remove, Umsortieren braucht Einfügen an beliebiger Stelle — die Liste.",
+          "bestenliste": "Einsortieren an der richtigen Stelle — Einfügen an beliebiger Stelle, die Liste.",
+          "browserVorwaerts": "Zurück- und Vorwärts-Stapel: jede besuchte Seite kommt auf einen Stapel — zwei Stapel.",
+          "notaufnahme": "Notfälle immer zuerst, alle anderen nach Ankunft — zwei Schlangen, die Notfall-Schlange zuerst."
+        },
+        "grenzfall": {
+          "stapelTopLeer": "top() auf dem leeren Stapel liefert null — die Dokumentation legt das ausdrücklich fest.",
+          "stapelPopLeer": "pop() auf dem leeren Stapel bleibt wirkungslos.",
+          "stapelPushNull": "push(null) legt nichts auf — null ist kein gültiges Element.",
+          "stapelTopNachPop": "pop() hebt das oberste Element ab, das darunterliegende liegt danach oben — LIFO.",
+          "schlangeFrontLeer": "front() auf der leeren Schlange liefert null.",
+          "schlangeDequeueLeer": "dequeue() auf der leeren Schlange bleibt wirkungslos.",
+          "schlangeDequeueReihenfolge": "dequeue() entfernt das vorderste Element — FIFO.",
+          "listeGetContentOhneZugriff": "Ohne aktuelles Element liefert getContent() null.",
+          "listeInsertOhneZugriff": "Nicht leer, aber kein aktuelles Element: insert() tut nichts. Ans Ende hängt nur append().",
+          "listeInsertLeer": "In die leere Liste fügt insert() ein — aber current bleibt null, hasAccess() ist false.",
+          "listeRemoveNachfolger": "remove() löscht das aktuelle Element; der Nachfolger wird zum aktuellen.",
+          "listeNextAmEnde": "next() über das letzte Element hinaus: danach gibt es kein aktuelles Element, hasAccess() ist false."
+        }
+      },
+      "grenzfall": {
+        "prompt": {
+          "topLeer": "Der Stapel ist leer. Was liefert der Aufruf?",
+          "popLeer": "Der Stapel ist leer. Was tut der Aufruf?",
+          "pushNull": "Auf dem Stapel liegt Anna. Was tut der Aufruf?",
+          "topNachPop": "A und B liegen auf dem Stapel, B oben. pop() ist gelaufen. Was liefert der Aufruf?",
+          "frontLeer": "Die Schlange ist leer. Was liefert der Aufruf?",
+          "dequeueLeer": "Die Schlange ist leer. Was tut der Aufruf?",
+          "dequeueReihenfolge": "A und B stehen in der Schlange, A vorne. Was tut der Aufruf?",
+          "getContentOhneZugriff": "Die Liste enthält Anna und Ben, es gibt kein aktuelles Element. Was liefert der Aufruf?",
+          "insertOhneZugriff": "Die Liste enthält Anna und Ben, es gibt kein aktuelles Element. Was tut der Aufruf?",
+          "insertLeer": "Die Liste ist leer. Was tut der Aufruf?",
+          "removeNachfolger": "Die Liste enthält A, B, C; B ist aktuell. Was tut der Aufruf?",
+          "nextAmEnde": "Die Liste enthält nur A; toFirst() und next() sind gelaufen. Was liefert der Aufruf?"
+        },
+        "opt": {
+          "null": "null",
+          "nichtsLeer": "Nichts — die Struktur bleibt leer",
+          "nichtsKeinZugriff": "Nichts — es gibt kein aktuelles Element",
+          "exception": "Eine Ausnahme (Exception)",
+          "true": "true",
+          "false": "false",
+          "letztesEntfernt": "Das zuletzt entfernte Element",
+          "oberstesGeliefert": "Das oberste Element wird geliefert",
+          "vorderstesGeliefert": "Das vorderste Element wird geliefert",
+          "aEntfernt": "A wird entfernt",
+          "bEntfernt": "B wird entfernt",
+          "nullOben": "null liegt oben auf dem Stapel",
+          "cemVorAnna": "Cem wird vor Anna eingefügt",
+          "cemAnsEnde": "Cem wird ans Ende angehängt",
+          "drinKeinZugriff": "Anna ist drin, aber hasAccess() ist false",
+          "drinUndAktuell": "Anna ist drin und das aktuelle Element",
+          "bWegCaktuell": "B wird entfernt, C wird aktuell",
+          "bWegKeinZugriff": "B wird entfernt, danach ist hasAccess() false",
+          "aWeg": "A wird entfernt"
+        }
+      },
+      "stages": {
+        "wahl": {
+          "name": "Welche Struktur passt?",
+          "summary": "Wer kommt als Nächstes dran — Schlange, Stapel oder Liste?",
+          "rules": "Entscheide bei {{questionsPerRound}} Situationen, welche lineare Datenstruktur passt. Die Leitfrage: Wer kommt als Nächstes dran — der Erste, der Letzte oder das, das ich auswähle? Du hast {{duration}} Sekunden."
+        },
+        "ablauf": {
+          "name": "Ablauf verfolgen",
+          "summary": "Operationen auf Stack, Queue und List im Kopf ausführen",
+          "rules": "Sage für {{questionsPerRound}} kurze Programme voraus, was sie mit einer linearen Datenstruktur ausgeben. Verfolge die Operationen Schritt für Schritt — bei der Liste das aktuelle Element nicht vergessen. Du hast {{duration}} Sekunden."
+        },
+        "grenzfaelle": {
+          "name": "Grenzfälle",
+          "summary": "top() auf dem leeren Stapel, insert() ohne Zugriff — was passiert?",
+          "rules": "Entscheide bei {{questionsPerRound}} Grenzfällen, was der eine Aufruf tut. Die Dokumentation der Abiturklassen ist das Regelwerk: null statt Ausnahme, wirkungslos statt Fehler. Du hast {{duration}} Sekunden."
+        },
+        "spielwiese": {
+          "name": "Spielwiese",
+          "summary": "Schnell tippen: Was liefert top() bzw. front() jetzt?",
+          "rules": "Bei {{eventsPerRound}} kurzen Operationsfolgen auf Stapel oder Schlange klickst du an, was top() bzw. front() am Ende liefert. Der andere Pol der Struktur ist die typische Falle — LIFO gegen FIFO. Je schneller, desto mehr Punkte. Du hast {{duration}} Sekunden."
+        }
+      },
+      "wahlPrompt": "Welche Struktur passt? Begründe mit dem Zugriffsprinzip.",
+      "askOutput": "Was gibt das Programm aus?",
+      "answerOne": "Deine Antwort",
+      "answerSeveral": "Alle Ausgaben, durch Leerzeichen getrennt",
+      "answerHint_one": "Das Programm gibt eine Zeile aus.",
+      "answerHint_other": "Das Programm gibt {{count}} Zeilen aus — schreibe sie in der richtigen Reihenfolge.",
+      "ablaufOutput": "Ausgabe:",
+      "structureLabel": {
+        "stapel": "Stapel",
+        "schlange": "Schlange",
+        "liste": "Liste"
+      },
+      "empty": "leer",
+      "top": "↑ oben = top()",
+      "front": "vorne = front() →",
+      "current": "↑ aktuelles Element",
+      "spielwiese": {
+        "ask": {
+          "top": "Was liefert {{variable}}.top() jetzt?",
+          "front": "Was liefert {{variable}}.front() jetzt?"
+        }
+      },
+      "progress": "Ereignis {{index}} / {{total}}",
+      "hits_one": "{{count}} Treffer",
+      "hits_other": "{{count}} Treffer",
+      "allDone": "Alles erledigt — warte auf die anderen.",
+      "flashRight": "Richtig: {{truth}}",
+      "flashWrong": "Falsch — richtig wäre: {{truth}}",
+      "summary": {
+        "hits": "Treffer",
+        "misses": "Daneben",
+        "streak": "Beste Serie",
+        "average": "Im Schnitt"
+      }
     }
   },
   "settings": {
