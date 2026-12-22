@@ -267,6 +267,20 @@ export const GAME_PALETTES: Record<GameColor, GamePalette> = {
     solidHover: "#475569",
     ink: "#475569",
   },
+  brown: {
+    50: "#faf6f3",
+    100: "#f3e9e2",
+    200: "#e6d3c5",
+    300: "#d2b49f",
+    400: "#b58e74",
+    500: "#94705a",
+    600: "#7f5c46",
+    700: "#6f4e37",
+    900: "#3f2b1e",
+    solid: "#6f4e37",
+    solidHover: "#5a3e2b",
+    ink: "#5a3e2b",
+  },
 };
 
 /**

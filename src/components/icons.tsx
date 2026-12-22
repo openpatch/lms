@@ -335,6 +335,13 @@ const ICONS: Record<IconName, ReactNode> = {
       <path d="M9.5 8.5c0-1.6 1.6-1.6 1.6-3.2M13.5 8.5c0-1.6 1.6-1.6 1.6-3.2" />
     </>
   ),
+  scissors: (
+    <>
+      <circle cx="6" cy="6.5" r="2.8" />
+      <circle cx="6" cy="17.5" r="2.8" />
+      <path d="M8.4 8 20.5 17M8.4 16 20.5 7" />
+    </>
+  ),
 };
 
 /**

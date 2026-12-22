@@ -17,6 +17,7 @@ import { zuordnungSpec } from "./zuordnung";
 import { datenstrukturenSpec } from "./datenstrukturen";
 import { golfSpec } from "./golf";
 import { prozentSpec } from "./prozent";
+import { codegolfSpec } from "./codegolf";
 
 /**
  * Every mini game known to client and server. Adding a game means adding its
@@ -41,6 +42,7 @@ export const gameSpecs: Record<string, GameSpec> = {
   datenstrukturen: datenstrukturenSpec,
   golf: golfSpec,
   prozent: prozentSpec,
+  codegolf: codegolfSpec,
 };
 
 export function getGameSpec(id: string): GameSpec | undefined {

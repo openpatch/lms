@@ -224,6 +224,7 @@ import zuordnungGame from "../games/zuordnung";
 import datenstrukturenGame from "../games/datenstrukturen";
 import golfGame from "../games/golf";
 import prozentGame from "../games/prozent";
+import codegolfGame from "../games/codegolf";
 
 export const games: Record<string, GameDefinition> = {
   example: exampleGame,
@@ -243,6 +244,7 @@ export const games: Record<string, GameDefinition> = {
   datenstrukturen: datenstrukturenGame,
   golf: golfGame,
   prozent: prozentGame,
+  codegolf: codegolfGame,
 };
 
 // Every spec needs a client definition, and vice versa.

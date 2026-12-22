@@ -58,6 +58,7 @@ export const ICON_NAMES = [
   "mapping",
   "burger",
   "bowl",
+  "scissors",
 ] as const;
 
 export type IconName = (typeof ICON_NAMES)[number];

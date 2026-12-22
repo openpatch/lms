@@ -616,7 +616,7 @@ may share one — `validateGameSpecs()` rejects a duplicate. The point is practi
 in a lesson the teacher and thirty students each hold their own screen, and the
 colour is how they check at a glance that they are all in the same game.
 
-There are seventeen, and that is close to as many as the list can hold. Two
+There are eighteen, and that is close to as many as the list can hold. Two
 rules keep a new one honest, and `check:games` enforces the second:
 
 - **A `solid` is the lightest shade of its hue that still carries white text at
@@ -627,7 +627,7 @@ rules keep a new one honest, and `check:games` enforces the second:
 - **No two colours may look closer than the closest pair already does.** Amber
   and orange were 4.1 apart in OKLab when there were ten of them, so that is
   the floor — not a standard imposed after the fact, but the standard the list
-  already met, written down so the eighteenth colour cannot quietly be a second
+  already met, written down so the nineteenth colour cannot quietly be a second
   amber. `emerald` fails it at 3.9 against teal, which is why it is not here.
 
 The shades live in `src/lib/game-theme.ts`. A page announces its game with
@@ -770,6 +770,7 @@ serves in `grades`; this table says which vorhaben a stage was built for.
 | `UV-INF-SEK1-09-03` | Innenansichten des Computers | `rechner` | bauen (Kaufberatung: Datenblatt lesen, Benchmark im Budget), eva (EVA-Prinzip, Bauteile und ihre Aufgaben), binaer (Stellenwertsystem), farbcode (Hexadezimalsystem), rechnen (schriftliche Addition und Multiplikation, Überlauf im Register), gatter (UND/ODER/NICHT, optional XOR; Wahrheitstabellen), prozessor (Mini-Prozessor: Befehle kodieren, Programme verfolgen und schreiben) |
 | `UV-INF-SEK1-10-01` | Computerprogramme mit System entwickeln | `python` | output (Grundrechenarten), variables (Variablen, Eingaben), loops (for/while/verschachtelt), branch (if/elif/else), logic (and/or/not), functions (Parameter, return), lists (strukturierter Datentyp), turtle (Programm → Bild), parsons (Quelltexte erstellen), bugs (Quelltexte auf Korrektheit prüfen) |
 | `UV-INF-EF-02` bis `EF-06` | Grundlagen der Programmierung mit Java | `java` | output (Rechnen, `/` und `%`), types (Datentypen, Typumwandlung), variables (Zuweisungen, Kurzformen) — EF-II; logic (`&&`/`\|\|`/`!`), branch (Verzweigungen), loops (for/while/do-while/verschachtelt), structogram (Mehrfachrepräsentation) — EF-III; sorting (Suchen und Sortieren) — EF-IV; arrays (eindimensionale Felder) — EF-V; methods (Untermethoden mit und ohne Rückgabewert) — EF-VI; bugs (Fehlermeldungen lesen und korrigieren) |
+| nach `UV-INF-EF-05` | Wiederholung und Vertiefung | `codegolf` | achtzehn kurze Java-Programme kürzen, Tests bleiben grün — braucht Schleifen, Strings und Felder |
 
 Two rules the SILP sets that the games keep to: every stage marked
 *hilfsmittelfrei* has to be solvable without a calculator (from year 7 every
@@ -1089,3 +1090,42 @@ star count proves the minimum. A minigolf green gets random walls and bunkers,
 and then every free square is tried as the hole until one needs exactly par
 shots. The only executable instructions are the operations in
 shared/games/golf.ts. Each program is limited to 40 commands.
+
+## Code golf (Java)
+
+Eighteen holes, each a working Java program to rewrite in as few characters as
+possible while its tests stay green. All of them at their default times take
+more than an hour and a half, so pick a few for a lesson. Every character counts, spaces and
+line breaks included. The shortest program in the
+class earns 100 points, shared if several are equally short; everybody else gets
+the share of its savings that they managed, 99 at most. A score can therefore
+drop during the round when somebody finds a shorter program.
+
+Par is the length of our own solution (`server/games/codegolf.ts`), shown as
+something to aim for. It does not affect the points and is not a proven minimum:
+a class may go under it. The solution itself is never sent to any device, the
+host's included.
+
+**Programs run on the player's device, never on the server.** They are compiled
+by the Online-IDE's headless build (`@online-ide/headless`, a release asset of
+openpatch/online-ide) in a worker that is thrown away after each run, so an
+endless loop or a program waiting for input costs nobody anything. The server
+only takes a program its player says has passed: it counts the characters itself
+and turns down anything that is not shorter or breaks `ruleError`, but a
+hand-made message could claim a pass. "Tests ausführen" on the scorecard after
+the round runs any program again, in front of the class.
+
+The editor (`CodeEditor.tsx`) is CodeMirror, loaded with the first hole. It has no
+completion and closes no brackets, since every character is the player's to spend.
+
+That compiler is close to Java and not the same. `ruleError` in
+`shared/games/codegolf.ts` turns down the shortcuts that only work there
+(`println` without `IO`, reading a local variable that has no value, …), and
+`harness` works around how it starts a program. Some Java it does not know, two
+updates in one `for` header (`i++,j--`) for example; that comes back as a
+compile error. A `?:` in a `for` header, which it takes for a for-each loop, gets
+a message of its own from `ruleError`.
+
+To add a hole: start program and tests in `codeHoles`, a solution in
+`solutions`, its name and summary in both locales. `pnpm test` runs both
+programs against the tests; run them through a real `java` as well.

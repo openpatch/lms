@@ -15,8 +15,8 @@ export type GameStatus = "live" | "coming-soon";
  * the screen says which game a class is in — the shades themselves live in
  * src/lib/game-theme.ts.
  *
- * Seventeen, and that is close to as many as this list can hold. They have to
- * be told apart across a room, and the seven added after the first ten were
+ * Eighteen, and that is close to as many as this list can hold. They have to
+ * be told apart across a room, and the eight added after the first ten were
  * picked by measuring: each one is at least as far from every colour already
  * here as the closest existing pair (amber and orange) are from each other. A
  * colour nearer than that would not be a new colour, it would be a second
@@ -39,7 +39,8 @@ export type GameColor =
   | "blue"
   | "purple"
   | "pink"
-  | "slate";
+  | "slate"
+  | "brown";
 
 export const GAME_COLORS: GameColor[] = [
   "violet",
@@ -59,6 +60,7 @@ export const GAME_COLORS: GameColor[] = [
   "purple",
   "pink",
   "slate",
+  "brown",
 ];
 
 export type LobbyPhase =

@@ -2059,6 +2059,123 @@
         "rechteck": "Rechteck im Quadrat",
         "punkte": "Punkte"
       }
+    },
+    "codegolf": {
+      "title": "Code-Golf Java",
+      "description": "Du bekommst ein fertiges Java-Programm und machst es kürzer – Zeichen für Zeichen. Die Tests müssen dabei grün bleiben.",
+      "rules": "Du bekommst ein Java-Programm, das die Aufgabe löst. Schreibe es so um, dass es mit möglichst wenigen Zeichen auskommt. Alle Tests müssen weiter bestehen. Leerzeichen und Zeilenumbrüche zählen mit. Das kürzeste Programm im Kurs bekommt 100 Punkte, alle anderen je nach Länge weniger. Du kannst beliebig oft einreichen, dein kürzestes Programm zählt. Du hast {{duration}} Sekunden.",
+      "holes": {
+        "hello": {
+          "name": "Hello, Golf!",
+          "summary": "Gib „Hello, World!“, die Zahlen 0 bis 9 und alle Argumente aus."
+        },
+        "reverse": {
+          "name": "Rückwärts",
+          "summary": "Gib das Wort rückwärts aus."
+        },
+        "triangle": {
+          "name": "Sternendreieck",
+          "summary": "Zeichne ein Dreieck aus Sternen mit der angegebenen Höhe."
+        },
+        "vowels": {
+          "name": "Vokale zählen",
+          "summary": "Zähle, wie viele Vokale (a, e, i, o, u) im Wort stecken."
+        },
+        "leap": {
+          "name": "Schaltjahr",
+          "summary": "Gib true aus, wenn das Jahr ein Schaltjahr ist, sonst false."
+        },
+        "digits": {
+          "name": "Quersumme",
+          "summary": "Berechne die Quersumme der Zahl."
+        },
+        "divisors": {
+          "name": "Teiler",
+          "summary": "Gib alle Teiler der Zahl aus, vom kleinsten zum größten."
+        },
+        "palindrome": {
+          "name": "Palindrom",
+          "summary": "Gib true aus, wenn das Wort rückwärts gleich bleibt, sonst false."
+        },
+        "maximum": {
+          "name": "Maximum",
+          "summary": "Finde die größte der Zahlen."
+        },
+        "binary": {
+          "name": "Binärzahl",
+          "summary": "Wandle die Zahl ins Binärsystem um."
+        },
+        "collatz": {
+          "name": "Collatz-Folge",
+          "summary": "Gerade Zahlen halbieren, ungerade mal 3 plus 1: Gib die Folge aus, bis sie bei 1 ankommt."
+        },
+        "fizzbuzz": {
+          "name": "FizzBuzz",
+          "summary": "Zähle hoch: durch 3 teilbar heißt Fizz, durch 5 Buzz, durch beides FizzBuzz."
+        },
+        "gcd": {
+          "name": "Größter gemeinsamer Teiler",
+          "summary": "Berechne den größten gemeinsamen Teiler der beiden Zahlen."
+        },
+        "chess": {
+          "name": "Schachbrett",
+          "summary": "Zeichne ein Schachbrett aus # und . in der angegebenen Größe."
+        },
+        "fibonacci": {
+          "name": "Fibonacci",
+          "summary": "Gib die ersten Fibonacci-Zahlen aus."
+        },
+        "primes": {
+          "name": "Primzahlen",
+          "summary": "Gib alle Primzahlen bis zur angegebenen Grenze aus."
+        },
+        "caesar": {
+          "name": "Caesar-Verschlüsselung",
+          "summary": "Verschiebe jeden Großbuchstaben um die angegebene Zahl im Alphabet; nach Z kommt wieder A."
+        },
+        "runs": {
+          "name": "Lauflängenkodierung",
+          "summary": "Fasse gleiche Zeichen hintereinander zusammen: Aus aaabcc wird a3b1c2."
+        }
+      },
+      "start": "Start",
+      "par": "Par",
+      "best": "Dein Rekord",
+      "record": "Kursrekord",
+      "program": "Dein Programm",
+      "characters_one": "{{count}} Zeichen",
+      "characters_other": "{{count}} Zeichen",
+      "loadStart": "Ausgangsprogramm laden",
+      "loadBest": "Meinen Rekord laden ({{n}} Zeichen)",
+      "submit": "Testen und einreichen",
+      "check": "Tests ausführen",
+      "running": "Tests laufen …",
+      "hint": "Kürze das Programm und teste es. Bestehen alle Tests, wird es eingereicht. Strg + Enter geht auch.",
+      "saved": "Eingereicht: {{n}} Zeichen, noch {{over}} über Par.",
+      "savedPar": "Eingereicht: {{n}} Zeichen. Das ist Par!",
+      "savedUnder": "Eingereicht: {{n}} Zeichen. Unter Par, kürzer als unsere Lösung!",
+      "notShorter": "Alle Tests bestanden, aber nicht kürzer als {{n}} Zeichen.",
+      "testsFailed": "Nicht alle Tests sind bestanden.",
+      "test": "Test {{n}}",
+      "passed": "bestanden",
+      "failed": "nicht bestanden",
+      "expected": "Erwartet",
+      "actual": "Deine Ausgabe",
+      "stopped": "Abgebrochen: Das Programm läuft zu lange. Ist eine Schleife endlos?",
+      "timeout": "Abgebrochen: keine Antwort. Wartet das Programm auf eine Eingabe?",
+      "compileError": "Zeile {{line}}, Spalte {{column}}: {{message}}",
+      "compilerNote": "Übersetzt wird mit dem Java-Compiler der Online-IDE. Er kennt nicht alles, was Java kann.",
+      "rule": {
+        "main": "Das Programm braucht eine Methode void main(…).",
+        "println": "In Java heißt es IO.println(…), nicht nur println(…).",
+        "textBlock": "Textblöcke (\"\"\") gehen hier nicht. Nimm einen normalen String mit \\n.",
+        "compare": "Vergleiche Strings in Java mit equals oder isEmpty, nicht mit ==.",
+        "uninitialised": "Eine lokale Variable braucht in Java einen Wert, bevor sie gelesen wird.",
+        "forTernary": "Eine Bedingung mit ?: im Kopf einer for-Schleife versteht der Compiler hier nicht. Setze sie in den Schleifenrumpf."
+      },
+      "you": "Du",
+      "startProgram": "Ausgangsprogramm",
+      "scorecard": "Scorecard"
     }
   },
   "settings": {

@@ -16,6 +16,7 @@ import zuordnungHandler from "./zuordnung";
 import datenstrukturenHandler from "./datenstrukturen";
 import golfHandler from "./golf";
 import prozentHandler from "./prozent";
+import codegolfHandler from "./codegolf";
 
 /**
  * Server-side game handler registry.
@@ -39,4 +40,5 @@ export const gameHandlers: Record<string, GameHandler> = {
   datenstrukturen: datenstrukturenHandler,
   golf: golfHandler,
   prozent: prozentHandler,
+  codegolf: codegolfHandler,
 };

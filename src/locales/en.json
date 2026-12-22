@@ -2059,6 +2059,123 @@
         "rechteck": "Rectangle in a square",
         "punkte": "Dots"
       }
+    },
+    "codegolf": {
+      "title": "Java Code Golf",
+      "description": "You get a working Java program and make it shorter, character by character. The tests have to stay green.",
+      "rules": "You get a Java program that solves the problem. Rewrite it to use as few characters as possible. All tests must still pass. Spaces and line breaks count. The shortest program in the class earns 100 points, the others fewer depending on their length. You can submit as often as you like, and your shortest program counts. You have {{duration}} seconds.",
+      "holes": {
+        "hello": {
+          "name": "Hello, Golf!",
+          "summary": "Print “Hello, World!”, the numbers 0 to 9 and all arguments."
+        },
+        "reverse": {
+          "name": "Backwards",
+          "summary": "Print the word backwards."
+        },
+        "triangle": {
+          "name": "Star triangle",
+          "summary": "Draw a triangle of stars with the given height."
+        },
+        "vowels": {
+          "name": "Counting vowels",
+          "summary": "Count the vowels (a, e, i, o, u) in the word."
+        },
+        "leap": {
+          "name": "Leap year",
+          "summary": "Print true if the year is a leap year, otherwise false."
+        },
+        "digits": {
+          "name": "Digit sum",
+          "summary": "Work out the digit sum of the number."
+        },
+        "divisors": {
+          "name": "Divisors",
+          "summary": "Print all divisors of the number, smallest first."
+        },
+        "palindrome": {
+          "name": "Palindrome",
+          "summary": "Print true if the word reads the same backwards, otherwise false."
+        },
+        "maximum": {
+          "name": "Maximum",
+          "summary": "Find the largest of the numbers."
+        },
+        "binary": {
+          "name": "Binary",
+          "summary": "Convert the number to binary."
+        },
+        "collatz": {
+          "name": "Collatz sequence",
+          "summary": "Halve even numbers, triple odd ones and add 1: print the sequence until it reaches 1."
+        },
+        "fizzbuzz": {
+          "name": "FizzBuzz",
+          "summary": "Count up: multiples of 3 are Fizz, of 5 Buzz, of both FizzBuzz."
+        },
+        "gcd": {
+          "name": "Greatest common divisor",
+          "summary": "Work out the greatest common divisor of the two numbers."
+        },
+        "chess": {
+          "name": "Chessboard",
+          "summary": "Draw a chessboard of # and . in the given size."
+        },
+        "fibonacci": {
+          "name": "Fibonacci",
+          "summary": "Print the first Fibonacci numbers."
+        },
+        "primes": {
+          "name": "Prime numbers",
+          "summary": "Print all prime numbers up to the given limit."
+        },
+        "caesar": {
+          "name": "Caesar cipher",
+          "summary": "Shift every capital letter through the alphabet by the given number; after Z comes A again."
+        },
+        "runs": {
+          "name": "Run-length encoding",
+          "summary": "Sum up runs of equal characters: aaabcc becomes a3b1c2."
+        }
+      },
+      "start": "Start",
+      "par": "Par",
+      "best": "Your best",
+      "record": "Class record",
+      "program": "Your program",
+      "characters_one": "{{count}} character",
+      "characters_other": "{{count}} characters",
+      "loadStart": "Load the start program",
+      "loadBest": "Load my best ({{n}} characters)",
+      "submit": "Test and submit",
+      "check": "Run the tests",
+      "running": "Running the tests …",
+      "hint": "Shorten the program and test it. If all tests pass, it is submitted. Ctrl + Enter works too.",
+      "saved": "Submitted: {{n}} characters, {{over}} over par.",
+      "savedPar": "Submitted: {{n}} characters. That is par!",
+      "savedUnder": "Submitted: {{n}} characters. Under par, shorter than our solution!",
+      "notShorter": "All tests pass, but it is not shorter than {{n}} characters.",
+      "testsFailed": "Not all tests pass.",
+      "test": "Test {{n}}",
+      "passed": "passed",
+      "failed": "failed",
+      "expected": "Expected",
+      "actual": "Your output",
+      "stopped": "Stopped: the program runs for too long. Is there an endless loop?",
+      "timeout": "Stopped: no answer. Is the program waiting for input?",
+      "compileError": "Line {{line}}, column {{column}}: {{message}}",
+      "compilerNote": "Programs are compiled by the Online-IDE's Java compiler. It does not know everything Java can do, and its messages are in German.",
+      "rule": {
+        "main": "The program needs a method void main(…).",
+        "println": "In Java it is IO.println(…), not just println(…).",
+        "textBlock": "Text blocks (\"\"\") do not work here. Use a normal string with \\n.",
+        "compare": "In Java, compare strings with equals or isEmpty, not with ==.",
+        "uninitialised": "In Java, a local variable needs a value before it is read.",
+        "forTernary": "The compiler here cannot read a ?: in the header of a for loop. Move it into the loop body."
+      },
+      "you": "You",
+      "startProgram": "Start program",
+      "scorecard": "Scorecard"
     }
   },
   "settings": {
