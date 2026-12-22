@@ -225,6 +225,19 @@ export default function StageSettingsForm({ game, settings, onChange }: StageSet
     onChange({ ...current, stages });
   };
 
+  // How long a selection plays, at the times set right now.
+  const minutes = (stages: string[]) =>
+    Math.round(
+      stages.reduce((sum, id) => sum + Number(current.stageSettings[id].duration ?? 0), 0) / 60,
+    );
+  const everyStage = game.stages.map((stage) => stage.id);
+  const sets = game.sets?.length
+    ? [
+        ...game.sets.map((set) => ({ ...set, name: t(set.nameKey), summary: t(set.summaryKey) })),
+        { id: "", name: t("settings.setAll"), summary: "", stages: everyStage },
+      ]
+    : [];
+
   const updateField = (stageId: string, key: string, value: SettingsValue) => {
     onChange({
       ...current,
@@ -237,6 +250,43 @@ export default function StageSettingsForm({ game, settings, onChange }: StageSet
 
   return (
     <div className="space-y-4">
+      {sets.length > 0 && (
+        <div role="group" aria-labelledby="stage-sets">
+          <div id="stage-sets" className="mb-2 text-sm font-medium text-gray-600">
+            {t("settings.sets")}
+          </div>
+          <div className="grid gap-2 sm:grid-cols-2">
+            {sets.map((set) => {
+              const picked = set.stages.join() === current.stages.join();
+              return (
+                <button
+                  key={set.id}
+                  type="button"
+                  aria-pressed={picked}
+                  // Only which stages are played; their settings stay as they are.
+                  onClick={() => onChange({ ...current, stages: [...set.stages] })}
+                  className={`rounded-lg border-2 px-4 py-2 text-left transition-colors ${
+                    picked
+                      ? "border-game-solid bg-game-50"
+                      : "border-gray-200 bg-white hover:border-game-300"
+                  }`}
+                >
+                  <span className="block font-medium text-gray-700">{set.name}</span>
+                  {set.summary && (
+                    <span className="block text-sm text-gray-500">{set.summary}</span>
+                  )}
+                  <span className="block text-sm font-semibold text-game-ink">
+                    {t("settings.setSize", {
+                      count: set.stages.length,
+                      minutes: minutes(set.stages),
+                    })}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
       <div>
         <label className="block text-sm font-medium text-gray-600 mb-2">
           {t("settings.stages")}

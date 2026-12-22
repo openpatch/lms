@@ -95,10 +95,25 @@ export interface StageSpec {
   settings: SettingsField[];
 }
 
+/** A ready-made selection of stages the host can pick with one click. */
+export interface StageSet {
+  id: string;
+  nameKey: string;
+  /** i18n key for the line saying what the set is good for. */
+  summaryKey: string;
+  /** Ids of its stages, in spec order. */
+  stages: string[];
+}
+
 /** Everything about a mini game that both client and server need to know. */
 export interface GameSpec extends GameMeta {
   /** At least one stage. The declaration order is the play order. */
   stages: StageSpec[];
+  /**
+   * For a game with more stages than fit a lesson. The first set is what a new
+   * lobby starts with; without sets it starts with every stage.
+   */
+  sets?: StageSet[];
 }
 
 // ---------------------------------------------------------------------------
@@ -175,12 +190,14 @@ export function resolveStageSettings(stage: StageSpec, raw: unknown): StageSetti
   return values;
 }
 
-/** Keeps only known stage ids, in spec order. Falls back to every stage when the
- *  selection is empty, so a session always has at least one round to play. */
+/** Keeps only known stage ids, in spec order. Falls back to the game's first set,
+ *  or every stage when it has none, if the selection is empty, so a session
+ *  always has at least one round to play. */
 export function resolveActiveStages(spec: GameSpec, raw: unknown): string[] {
   const requested = Array.isArray(raw) ? raw : [];
   const active = spec.stages.filter((s) => requested.includes(s.id)).map((s) => s.id);
-  return active.length > 0 ? active : spec.stages.map((s) => s.id);
+  if (active.length > 0) return active;
+  return spec.sets?.length ? [...spec.sets[0].stages] : spec.stages.map((s) => s.id);
 }
 
 /** Normalizes whatever the client sent into settings the server can trust. */

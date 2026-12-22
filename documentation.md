@@ -682,6 +682,13 @@ The stage selection is normalized the same way: unknown ids are dropped, the ord
 follows the spec, and an empty selection falls back to every stage — a session
 always has at least one round.
 
+A game with more stages than fit a lesson can declare `sets` in its spec: named
+selections (`{ id, nameKey, summaryKey, stages }`, stages in play order) that
+the form offers as buttons above the stage list, each with its number of rounds
+and its playing time. Picking one changes which stages are played and leaves
+their settings alone. The first set is what a new lobby starts with and what an
+empty selection falls back to. `codegolf` is the example.
+
 ## Scoring
 
 `shared/framework.ts` holds the scoring rules so that games stay comparable:
@@ -770,7 +777,7 @@ serves in `grades`; this table says which vorhaben a stage was built for.
 | `UV-INF-SEK1-09-03` | Innenansichten des Computers | `rechner` | bauen (Kaufberatung: Datenblatt lesen, Benchmark im Budget), eva (EVA-Prinzip, Bauteile und ihre Aufgaben), binaer (Stellenwertsystem), farbcode (Hexadezimalsystem), rechnen (schriftliche Addition und Multiplikation, Überlauf im Register), gatter (UND/ODER/NICHT, optional XOR; Wahrheitstabellen), prozessor (Mini-Prozessor: Befehle kodieren, Programme verfolgen und schreiben) |
 | `UV-INF-SEK1-10-01` | Computerprogramme mit System entwickeln | `python` | output (Grundrechenarten), variables (Variablen, Eingaben), loops (for/while/verschachtelt), branch (if/elif/else), logic (and/or/not), functions (Parameter, return), lists (strukturierter Datentyp), turtle (Programm → Bild), parsons (Quelltexte erstellen), bugs (Quelltexte auf Korrektheit prüfen) |
 | `UV-INF-EF-02` bis `EF-06` | Grundlagen der Programmierung mit Java | `java` | output (Rechnen, `/` und `%`), types (Datentypen, Typumwandlung), variables (Zuweisungen, Kurzformen) — EF-II; logic (`&&`/`\|\|`/`!`), branch (Verzweigungen), loops (for/while/do-while/verschachtelt), structogram (Mehrfachrepräsentation) — EF-III; sorting (Suchen und Sortieren) — EF-IV; arrays (eindimensionale Felder) — EF-V; methods (Untermethoden mit und ohne Rückgabewert) — EF-VI; bugs (Fehlermeldungen lesen und korrigieren) |
-| nach `UV-INF-EF-05` | Wiederholung und Vertiefung | `codegolf` | achtzehn kurze Java-Programme kürzen, Tests bleiben grün — braucht Schleifen, Strings und Felder |
+| nach `UV-INF-EF-05` | Wiederholung und Vertiefung | `codegolf` | 22 Java-Programme kürzen, von vier Zeilen an jede Runde länger, Tests bleiben grün — braucht Schleifen, Strings und Felder |
 
 Two rules the SILP sets that the games keep to: every stage marked
 *hilfsmittelfrei* has to be solvable without a calculator (from year 7 every
@@ -1093,9 +1100,12 @@ shared/games/golf.ts. Each program is limited to 40 commands.
 
 ## Code golf (Java)
 
-Eighteen holes, each a working Java program to rewrite in as few characters as
-possible while its tests stay green. All of them at their default times take
-more than an hour and a half, so pick a few for a lesson. Every character counts, spaces and
+Twenty-two holes, each a working Java program to rewrite in as few characters as
+possible while its tests stay green. The rounds run from the shortest
+start program to the longest, four lines at first, so everybody can start; any
+selection of holes keeps that order, and a test holds `codeHoles` to it. All of
+them at their default times take well over an hour and a half, so the game comes
+with `sets` for a first lesson, a topic or a double lesson. Every character counts, spaces and
 line breaks included. The shortest program in the
 class earns 100 points, shared if several are equally short; everybody else gets
 the share of its savings that they managed, 99 at most. A score can therefore

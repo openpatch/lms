@@ -14,7 +14,7 @@ import {
 import type { LobbyState } from "../../../shared/types";
 import { judge } from "./judge";
 
-const hello = codeHoles[0];
+const hello = codeHoles.find((hole) => hole.id === "hello")!;
 
 describe("holes", () => {
   it.each(codeHoles.map((hole) => [hole.id, hole] as const))(
@@ -23,9 +23,16 @@ describe("holes", () => {
       expect(await judge(hole.start, hole.tests)).toMatchObject({ passed: true });
       expect(await judge(solutions[id], hole.tests)).toMatchObject({ passed: true });
       expect(size(solutions[id])).toBeLessThan(size(hole.start));
-      expect(hole.tests.length).toBeGreaterThan(1);
+      // Without a second input, printing the answer would do.
+      if (hole.tests[0].args.length > 0) expect(hole.tests.length).toBeGreaterThan(1);
     },
   );
+
+  it("start short and get longer every round", () => {
+    const sizes = codeHoles.map((hole) => size(hole.start));
+    expect(sizes[0]).toBeLessThan(100);
+    sizes.slice(1).forEach((length, i) => expect(length).toBeGreaterThan(sizes[i]));
+  });
 });
 
 describe("judge", () => {

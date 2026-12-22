@@ -77,6 +77,19 @@ export function validateGameSpecs(specs: Record<string, GameSpec> = gameSpecs): 
     if (spec.stages.length === 0) {
       throw new Error(`Game "${spec.id}" needs at least one stage`);
     }
+    const order = spec.stages.map((stage) => stage.id);
+    const setIds = new Set<string>();
+    for (const set of spec.sets ?? []) {
+      if (setIds.has(set.id)) throw new Error(`Game "${spec.id}" declares the set "${set.id}" twice`);
+      setIds.add(set.id);
+      // Also catches unknown and repeated stages: neither is in the filtered list.
+      const known = order.filter((id) => set.stages.includes(id));
+      if (known.length === 0 || known.join() !== set.stages.join()) {
+        throw new Error(
+          `Set "${spec.id}/${set.id}" must list stages of the game, once each and in play order`,
+        );
+      }
+    }
     const stageIds = new Set<string>();
     for (const stage of spec.stages) {
       if (stageIds.has(stage.id)) {

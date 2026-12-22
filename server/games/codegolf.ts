@@ -16,6 +16,10 @@ import { createStageGame, type StageHandler } from "../framework";
  * Only the length is ever sent out, to the host as little as to a player.
  */
 export const solutions: Record<string, string> = {
+  twolines: 'void main(){IO.println("Hallo\\nGolf");}',
+  greeting: 'void main(String[]a){IO.println("Hallo "+a[0]);}',
+  counting: "void main(String[]a){for(int i=0;i++<Integer.parseInt(a[0]);)IO.println(i);}",
+  sum: "void main(String[]a){int n=Integer.parseInt(a[0]);IO.println(n*++n/2);}",
   hello:
     'void main(String[]a){IO.println("Hello, World!\\n0\\n1\\n2\\n3\\n4\\n5\\n6\\n7\\n8\\n9");for(var x:a)IO.println(x);}',
   reverse: 'void main(String[]a){var s="";for(var c:a[0].split(""))s=c+s;IO.println(s);}',

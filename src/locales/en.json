@@ -2062,28 +2062,32 @@
     },
     "codegolf": {
       "title": "Java Code Golf",
-      "description": "You get a working Java program and make it shorter, character by character. The tests have to stay green.",
+      "description": "You get a working Java program and make it shorter, character by character. The tests have to stay green. It starts with three or four lines, and the program gets longer every round.",
       "rules": "You get a Java program that solves the problem. Rewrite it to use as few characters as possible. All tests must still pass. Spaces and line breaks count. The shortest program in the class earns 100 points, the others fewer depending on their length. You can submit as often as you like, and your shortest program counts. You have {{duration}} seconds.",
       "holes": {
-        "hello": {
-          "name": "Hello, Golf!",
-          "summary": "Print “Hello, World!”, the numbers 0 to 9 and all arguments."
+        "twolines": {
+          "name": "Two lines",
+          "summary": "Print “Hallo” and “Golf” below each other."
+        },
+        "greeting": {
+          "name": "Greeting",
+          "summary": "Greet the person by name with “Hallo”."
+        },
+        "counting": {
+          "name": "Counting",
+          "summary": "Count from 1 to the given number."
+        },
+        "sum": {
+          "name": "Sum",
+          "summary": "Add up all numbers from 1 to the given number."
         },
         "reverse": {
           "name": "Backwards",
           "summary": "Print the word backwards."
         },
-        "triangle": {
-          "name": "Star triangle",
-          "summary": "Draw a triangle of stars with the given height."
-        },
-        "vowels": {
-          "name": "Counting vowels",
-          "summary": "Count the vowels (a, e, i, o, u) in the word."
-        },
-        "leap": {
-          "name": "Leap year",
-          "summary": "Print true if the year is a leap year, otherwise false."
+        "hello": {
+          "name": "Hello, Golf!",
+          "summary": "Print “Hello, World!”, the numbers 0 to 9 and all arguments."
         },
         "digits": {
           "name": "Digit sum",
@@ -2093,37 +2097,41 @@
           "name": "Divisors",
           "summary": "Print all divisors of the number, smallest first."
         },
-        "palindrome": {
-          "name": "Palindrome",
-          "summary": "Print true if the word reads the same backwards, otherwise false."
+        "fibonacci": {
+          "name": "Fibonacci",
+          "summary": "Print the first Fibonacci numbers."
         },
         "maximum": {
           "name": "Maximum",
           "summary": "Find the largest of the numbers."
         },
-        "binary": {
-          "name": "Binary",
-          "summary": "Convert the number to binary."
+        "triangle": {
+          "name": "Star triangle",
+          "summary": "Draw a triangle of stars with the given height."
+        },
+        "leap": {
+          "name": "Leap year",
+          "summary": "Print true if the year is a leap year, otherwise false."
         },
         "collatz": {
           "name": "Collatz sequence",
           "summary": "Halve even numbers, triple odd ones and add 1: print the sequence until it reaches 1."
         },
-        "fizzbuzz": {
-          "name": "FizzBuzz",
-          "summary": "Count up: multiples of 3 are Fizz, of 5 Buzz, of both FizzBuzz."
+        "binary": {
+          "name": "Binary",
+          "summary": "Convert the number to binary."
         },
         "gcd": {
           "name": "Greatest common divisor",
           "summary": "Work out the greatest common divisor of the two numbers."
         },
-        "chess": {
-          "name": "Chessboard",
-          "summary": "Draw a chessboard of # and . in the given size."
+        "vowels": {
+          "name": "Counting vowels",
+          "summary": "Count the vowels (a, e, i, o, u) in the word."
         },
-        "fibonacci": {
-          "name": "Fibonacci",
-          "summary": "Print the first Fibonacci numbers."
+        "palindrome": {
+          "name": "Palindrome",
+          "summary": "Print true if the word reads the same backwards, otherwise false."
         },
         "primes": {
           "name": "Prime numbers",
@@ -2132,6 +2140,14 @@
         "caesar": {
           "name": "Caesar cipher",
           "summary": "Shift every capital letter through the alphabet by the given number; after Z comes A again."
+        },
+        "fizzbuzz": {
+          "name": "FizzBuzz",
+          "summary": "Count up: multiples of 3 are Fizz, of 5 Buzz, of both FizzBuzz."
+        },
+        "chess": {
+          "name": "Chessboard",
+          "summary": "Draw a chessboard of # and . in the given size."
         },
         "runs": {
           "name": "Run-length encoding",
@@ -2175,7 +2191,37 @@
       },
       "you": "You",
       "startProgram": "Start program",
-      "scorecard": "Scorecard"
+      "scorecard": "Scorecard",
+      "sets": {
+        "starter": {
+          "name": "Getting started",
+          "summary": "From four lines to Hello World. For the first lesson."
+        },
+        "quick": {
+          "name": "Quick round",
+          "summary": "Three small programs for the start or end of a lesson."
+        },
+        "strings": {
+          "name": "Strings",
+          "summary": "Reverse, check and encrypt words."
+        },
+        "numbers": {
+          "name": "Numbers",
+          "summary": "Sums, divisors, sequences, binary numbers."
+        },
+        "conditions": {
+          "name": "Conditions",
+          "summary": "Shorten branches, from maximum to FizzBuzz."
+        },
+        "challenge": {
+          "name": "Challenge",
+          "summary": "Long programs for experienced classes."
+        },
+        "mixed": {
+          "name": "Mixed",
+          "summary": "From very short to very long. For a double lesson."
+        }
+      }
     }
   },
   "settings": {
@@ -2418,7 +2464,11 @@
     "kuecheTasks": "Kitchen tasks",
     "kuecheTaskEinkauf": "Scale dishes (proportional)",
     "kuecheTaskPfanne": "Pans (antiproportional)",
-    "ordersPerRound": "Orders per round"
+    "ordersPerRound": "Orders per round",
+    "sets": "Quick selection",
+    "setAll": "All stages",
+    "setSize_one": "{{count}} round · {{minutes}} min of play",
+    "setSize_other": "{{count}} rounds · {{minutes}} min of play"
   },
   "parsons": {
     "plain": "Put the lines back in the right order.",

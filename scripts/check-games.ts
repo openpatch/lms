@@ -188,7 +188,8 @@ for (const spec of Object.values(gameSpecs)) {
 
   checkIcon(spec.id, spec.icon);
 
-  for (const key of [spec.titleKey, spec.descriptionKey]) {
+  const setKeys = (spec.sets ?? []).flatMap((set) => [set.nameKey, set.summaryKey]);
+  for (const key of [spec.titleKey, spec.descriptionKey, ...setKeys]) {
     for (const [name, locale] of Object.entries(locales)) {
       if (!hasTranslation(locale, key)) fail(`${spec.id}: missing ${name} translation "${key}"`);
     }

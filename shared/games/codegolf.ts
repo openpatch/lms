@@ -18,12 +18,83 @@ export interface CodeHole {
 const lines = (...values: (string | number)[]) => values.join("\n");
 
 /**
- * The course, roughly easiest first. Every program takes its input from
- * `args`, with at least two tests each, so printing a fixed answer does not
- * get through. The short solutions live in server/games/codegolf.ts, out of
- * the client bundle.
+ * The course, shortest start program first, so every round hands out a longer
+ * one than the round before, whichever holes the host picks. The first few are
+ * short enough for everybody to find something to cut.
+ *
+ * Programs take their input from `args`, with at least two tests each, so
+ * printing a fixed answer does not get through; the very first one has no
+ * input and only prints. The short solutions live in server/games/codegolf.ts,
+ * out of the client bundle.
  */
 export const codeHoles: CodeHole[] = [
+  {
+    id: "twolines",
+    seconds: 120,
+    start: `void main() {
+    IO.println("Hallo");
+    IO.println("Golf");
+}`,
+    tests: [{ args: [], expected: lines("Hallo", "Golf") }],
+  },
+  {
+    id: "greeting",
+    seconds: 120,
+    start: `void main(String[] args) {
+    String name = args[0];
+    IO.println("Hallo " + name);
+}`,
+    tests: [
+      { args: ["Ada"], expected: "Hallo Ada" },
+      { args: ["Alan"], expected: "Hallo Alan" },
+    ],
+  },
+  {
+    id: "counting",
+    seconds: 180,
+    start: `void main(String[] args) {
+    int limit = Integer.parseInt(args[0]);
+    for (int i = 1; i <= limit; i++) {
+        IO.println(i);
+    }
+}`,
+    tests: [
+      { args: ["3"], expected: lines(1, 2, 3) },
+      { args: ["12"], expected: lines(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12) },
+    ],
+  },
+  {
+    id: "sum",
+    seconds: 240,
+    start: `void main(String[] args) {
+    int limit = Integer.parseInt(args[0]);
+    int sum = 0;
+    for (int i = 1; i <= limit; i++) {
+        sum = sum + i;
+    }
+    IO.println(sum);
+}`,
+    tests: [
+      { args: ["4"], expected: "10" },
+      { args: ["100"], expected: "5050" },
+    ],
+  },
+  {
+    id: "reverse",
+    seconds: 240,
+    start: `void main(String[] args) {
+    String word = args[0];
+    String result = "";
+    for (int i = word.length() - 1; i >= 0; i--) {
+        result = result + word.charAt(i);
+    }
+    IO.println(result);
+}`,
+    tests: [
+      { args: ["Lager"], expected: "regaL" },
+      { args: ["Informatik"], expected: "kitamrofnI" },
+    ],
+  },
   {
     id: "hello",
     seconds: 240,
@@ -45,82 +116,6 @@ export const codeHoles: CodeHole[] = [
         args: ["Java", "Golf"],
         expected: lines("Hello, World!", 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, "Java", "Golf"),
       },
-    ],
-  },
-  {
-    id: "reverse",
-    seconds: 240,
-    start: `void main(String[] args) {
-    String word = args[0];
-    String result = "";
-    for (int i = word.length() - 1; i >= 0; i--) {
-        result = result + word.charAt(i);
-    }
-    IO.println(result);
-}`,
-    tests: [
-      { args: ["Lager"], expected: "regaL" },
-      { args: ["Informatik"], expected: "kitamrofnI" },
-    ],
-  },
-  {
-    id: "triangle",
-    seconds: 300,
-    start: `void main(String[] args) {
-    int height = Integer.parseInt(args[0]);
-    for (int row = 1; row <= height; row++) {
-        String line = "";
-        for (int column = 0; column < row; column++) {
-            line = line + "*";
-        }
-        IO.println(line);
-    }
-}`,
-    tests: [
-      { args: ["3"], expected: lines("*", "**", "***") },
-      { args: ["6"], expected: lines("*", "**", "***", "****", "*****", "******") },
-    ],
-  },
-  {
-    id: "vowels",
-    seconds: 300,
-    start: `void main(String[] args) {
-    String word = args[0];
-    int count = 0;
-    for (int i = 0; i < word.length(); i++) {
-        char letter = word.charAt(i);
-        if (letter == 'a' || letter == 'e' || letter == 'i' || letter == 'o' || letter == 'u') {
-            count = count + 1;
-        }
-    }
-    IO.println(count);
-}`,
-    tests: [
-      { args: ["informatik"], expected: "4" },
-      { args: ["rhythmus"], expected: "1" },
-      { args: ["banane"], expected: "3" },
-    ],
-  },
-  {
-    id: "leap",
-    seconds: 300,
-    start: `void main(String[] args) {
-    int year = Integer.parseInt(args[0]);
-    boolean leap = false;
-    if (year % 400 == 0) {
-        leap = true;
-    } else if (year % 100 == 0) {
-        leap = false;
-    } else if (year % 4 == 0) {
-        leap = true;
-    }
-    IO.println(leap);
-}`,
-    tests: [
-      { args: ["2024"], expected: "true" },
-      { args: ["2023"], expected: "false" },
-      { args: ["1900"], expected: "false" },
-      { args: ["2000"], expected: "true" },
     ],
   },
   {
@@ -162,26 +157,22 @@ export const codeHoles: CodeHole[] = [
     ],
   },
   {
-    id: "palindrome",
-    seconds: 300,
+    id: "fibonacci",
+    seconds: 360,
     start: `void main(String[] args) {
-    String word = args[0];
-    boolean palindrome = true;
-    int left = 0;
-    int right = word.length() - 1;
-    while (left < right) {
-        if (word.charAt(left) != word.charAt(right)) {
-            palindrome = false;
-        }
-        left = left + 1;
-        right = right - 1;
+    int count = Integer.parseInt(args[0]);
+    int current = 0;
+    int next = 1;
+    for (int i = 0; i < count; i++) {
+        IO.println(current);
+        int sum = current + next;
+        current = next;
+        next = sum;
     }
-    IO.println(palindrome);
 }`,
     tests: [
-      { args: ["rentner"], expected: "true" },
-      { args: ["anna"], expected: "true" },
-      { args: ["java"], expected: "false" },
+      { args: ["3"], expected: lines(0, 1, 1) },
+      { args: ["10"], expected: lines(0, 1, 1, 2, 3, 5, 8, 13, 21, 34) },
     ],
   },
   {
@@ -204,25 +195,43 @@ export const codeHoles: CodeHole[] = [
     ],
   },
   {
-    id: "binary",
+    id: "triangle",
     seconds: 300,
     start: `void main(String[] args) {
-    int number = Integer.parseInt(args[0]);
-    String bits = "";
-    while (number > 0) {
-        if (number % 2 == 0) {
-            bits = "0" + bits;
-        } else {
-            bits = "1" + bits;
+    int height = Integer.parseInt(args[0]);
+    for (int row = 1; row <= height; row++) {
+        String line = "";
+        for (int column = 0; column < row; column++) {
+            line = line + "*";
         }
-        number = number / 2;
+        IO.println(line);
     }
-    IO.println(bits);
 }`,
     tests: [
-      { args: ["10"], expected: "1010" },
-      { args: ["255"], expected: "11111111" },
-      { args: ["64"], expected: "1000000" },
+      { args: ["3"], expected: lines("*", "**", "***") },
+      { args: ["6"], expected: lines("*", "**", "***", "****", "*****", "******") },
+    ],
+  },
+  {
+    id: "leap",
+    seconds: 300,
+    start: `void main(String[] args) {
+    int year = Integer.parseInt(args[0]);
+    boolean leap = false;
+    if (year % 400 == 0) {
+        leap = true;
+    } else if (year % 100 == 0) {
+        leap = false;
+    } else if (year % 4 == 0) {
+        leap = true;
+    }
+    IO.println(leap);
+}`,
+    tests: [
+      { args: ["2024"], expected: "true" },
+      { args: ["2023"], expected: "false" },
+      { args: ["1900"], expected: "false" },
+      { args: ["2000"], expected: "true" },
     ],
   },
   {
@@ -247,30 +256,25 @@ export const codeHoles: CodeHole[] = [
     ],
   },
   {
-    id: "fizzbuzz",
-    seconds: 360,
+    id: "binary",
+    seconds: 300,
     start: `void main(String[] args) {
-    int limit = Integer.parseInt(args[0]);
-    for (int i = 1; i <= limit; i++) {
-        if (i % 3 == 0 && i % 5 == 0) {
-            IO.println("FizzBuzz");
-        } else if (i % 3 == 0) {
-            IO.println("Fizz");
-        } else if (i % 5 == 0) {
-            IO.println("Buzz");
+    int number = Integer.parseInt(args[0]);
+    String bits = "";
+    while (number > 0) {
+        if (number % 2 == 0) {
+            bits = "0" + bits;
         } else {
-            IO.println(i);
+            bits = "1" + bits;
         }
+        number = number / 2;
     }
+    IO.println(bits);
 }`,
     tests: [
-      { args: ["5"], expected: lines(1, 2, "Fizz", 4, "Buzz") },
-      {
-        args: ["16"],
-        expected: lines(
-          1, 2, "Fizz", 4, "Buzz", "Fizz", 7, 8, "Fizz", "Buzz", 11, "Fizz", 13, 14, "FizzBuzz", 16,
-        ),
-      },
+      { args: ["10"], expected: "1010" },
+      { args: ["255"], expected: "11111111" },
+      { args: ["64"], expected: "1000000" },
     ],
   },
   {
@@ -299,44 +303,46 @@ void main(String[] args) {
     ],
   },
   {
-    id: "chess",
-    seconds: 360,
+    id: "vowels",
+    seconds: 300,
     start: `void main(String[] args) {
-    int size = Integer.parseInt(args[0]);
-    for (int row = 0; row < size; row++) {
-        String line = "";
-        for (int column = 0; column < size; column++) {
-            if ((row + column) % 2 == 0) {
-                line = line + "#";
-            } else {
-                line = line + ".";
-            }
+    String word = args[0];
+    int count = 0;
+    for (int i = 0; i < word.length(); i++) {
+        char letter = word.charAt(i);
+        if (letter == 'a' || letter == 'e' || letter == 'i' || letter == 'o' || letter == 'u') {
+            count = count + 1;
         }
-        IO.println(line);
     }
+    IO.println(count);
 }`,
     tests: [
-      { args: ["3"], expected: lines("#.#", ".#.", "#.#") },
-      { args: ["4"], expected: lines("#.#.", ".#.#", "#.#.", ".#.#") },
+      { args: ["informatik"], expected: "4" },
+      { args: ["rhythmus"], expected: "1" },
+      { args: ["banane"], expected: "3" },
     ],
   },
   {
-    id: "fibonacci",
-    seconds: 360,
+    id: "palindrome",
+    seconds: 300,
     start: `void main(String[] args) {
-    int count = Integer.parseInt(args[0]);
-    int current = 0;
-    int next = 1;
-    for (int i = 0; i < count; i++) {
-        IO.println(current);
-        int sum = current + next;
-        current = next;
-        next = sum;
+    String word = args[0];
+    boolean palindrome = true;
+    int left = 0;
+    int right = word.length() - 1;
+    while (left < right) {
+        if (word.charAt(left) != word.charAt(right)) {
+            palindrome = false;
+        }
+        left = left + 1;
+        right = right - 1;
     }
+    IO.println(palindrome);
 }`,
     tests: [
-      { args: ["3"], expected: lines(0, 1, 1) },
-      { args: ["10"], expected: lines(0, 1, 1, 2, 3, 5, 8, 13, 21, 34) },
+      { args: ["rentner"], expected: "true" },
+      { args: ["anna"], expected: "true" },
+      { args: ["java"], expected: "false" },
     ],
   },
   {
@@ -386,6 +392,55 @@ void main(String[] args) {
     ],
   },
   {
+    id: "fizzbuzz",
+    seconds: 360,
+    start: `void main(String[] args) {
+    int limit = Integer.parseInt(args[0]);
+    for (int i = 1; i <= limit; i++) {
+        if (i % 3 == 0 && i % 5 == 0) {
+            IO.println("FizzBuzz");
+        } else if (i % 3 == 0) {
+            IO.println("Fizz");
+        } else if (i % 5 == 0) {
+            IO.println("Buzz");
+        } else {
+            IO.println(i);
+        }
+    }
+}`,
+    tests: [
+      { args: ["5"], expected: lines(1, 2, "Fizz", 4, "Buzz") },
+      {
+        args: ["16"],
+        expected: lines(
+          1, 2, "Fizz", 4, "Buzz", "Fizz", 7, 8, "Fizz", "Buzz", 11, "Fizz", 13, 14, "FizzBuzz", 16,
+        ),
+      },
+    ],
+  },
+  {
+    id: "chess",
+    seconds: 360,
+    start: `void main(String[] args) {
+    int size = Integer.parseInt(args[0]);
+    for (int row = 0; row < size; row++) {
+        String line = "";
+        for (int column = 0; column < size; column++) {
+            if ((row + column) % 2 == 0) {
+                line = line + "#";
+            } else {
+                line = line + ".";
+            }
+        }
+        IO.println(line);
+    }
+}`,
+    tests: [
+      { args: ["3"], expected: lines("#.#", ".#.", "#.#") },
+      { args: ["4"], expected: lines("#.#.", ".#.#", "#.#.", ".#.#") },
+    ],
+  },
+  {
     id: "runs",
     seconds: 420,
     start: `void main(String[] args) {
@@ -411,6 +466,17 @@ void main(String[] args) {
   },
 ];
 
+/** Ready-made selections; the first is what a new lobby starts with. */
+const sets: Record<string, string[]> = {
+  starter: ["twolines", "greeting", "counting", "sum", "reverse", "hello"],
+  quick: ["twolines", "counting", "sum"],
+  strings: ["greeting", "reverse", "triangle", "palindrome", "caesar"],
+  numbers: ["sum", "digits", "divisors", "collatz", "binary"],
+  conditions: ["counting", "maximum", "leap", "fizzbuzz"],
+  challenge: ["gcd", "primes", "chess", "runs"],
+  mixed: ["twolines", "counting", "reverse", "triangle", "leap", "binary", "fizzbuzz", "runs"],
+};
+
 export const codegolfSpec: GameSpec = {
   id: "codegolf",
   titleKey: "games.codegolf.title",
@@ -422,6 +488,12 @@ export const codegolfSpec: GameSpec = {
   status: "live",
   minPlayers: 1,
   maxPlayers: 50,
+  sets: Object.entries(sets).map(([id, stages]) => ({
+    id,
+    nameKey: `games.codegolf.sets.${id}.name`,
+    summaryKey: `games.codegolf.sets.${id}.summary`,
+    stages,
+  })),
   stages: codeHoles.map(({ id, seconds }) => ({
     id,
     nameKey: `games.codegolf.holes.${id}.name`,

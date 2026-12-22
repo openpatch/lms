@@ -2062,28 +2062,32 @@
     },
     "codegolf": {
       "title": "Code-Golf Java",
-      "description": "Du bekommst ein fertiges Java-Programm und machst es kürzer – Zeichen für Zeichen. Die Tests müssen dabei grün bleiben.",
+      "description": "Du bekommst ein fertiges Java-Programm und machst es kürzer – Zeichen für Zeichen. Die Tests müssen dabei grün bleiben. Los geht es mit drei, vier Zeilen, und jede Runde wird das Programm länger.",
       "rules": "Du bekommst ein Java-Programm, das die Aufgabe löst. Schreibe es so um, dass es mit möglichst wenigen Zeichen auskommt. Alle Tests müssen weiter bestehen. Leerzeichen und Zeilenumbrüche zählen mit. Das kürzeste Programm im Kurs bekommt 100 Punkte, alle anderen je nach Länge weniger. Du kannst beliebig oft einreichen, dein kürzestes Programm zählt. Du hast {{duration}} Sekunden.",
       "holes": {
-        "hello": {
-          "name": "Hello, Golf!",
-          "summary": "Gib „Hello, World!“, die Zahlen 0 bis 9 und alle Argumente aus."
+        "twolines": {
+          "name": "Zwei Zeilen",
+          "summary": "Gib „Hallo“ und „Golf“ untereinander aus."
+        },
+        "greeting": {
+          "name": "Begrüßung",
+          "summary": "Begrüße die Person mit ihrem Namen."
+        },
+        "counting": {
+          "name": "Zählen",
+          "summary": "Zähle von 1 bis zur angegebenen Zahl."
+        },
+        "sum": {
+          "name": "Summe",
+          "summary": "Addiere alle Zahlen von 1 bis zur angegebenen Zahl."
         },
         "reverse": {
           "name": "Rückwärts",
           "summary": "Gib das Wort rückwärts aus."
         },
-        "triangle": {
-          "name": "Sternendreieck",
-          "summary": "Zeichne ein Dreieck aus Sternen mit der angegebenen Höhe."
-        },
-        "vowels": {
-          "name": "Vokale zählen",
-          "summary": "Zähle, wie viele Vokale (a, e, i, o, u) im Wort stecken."
-        },
-        "leap": {
-          "name": "Schaltjahr",
-          "summary": "Gib true aus, wenn das Jahr ein Schaltjahr ist, sonst false."
+        "hello": {
+          "name": "Hello, Golf!",
+          "summary": "Gib „Hello, World!“, die Zahlen 0 bis 9 und alle Argumente aus."
         },
         "digits": {
           "name": "Quersumme",
@@ -2093,37 +2097,41 @@
           "name": "Teiler",
           "summary": "Gib alle Teiler der Zahl aus, vom kleinsten zum größten."
         },
-        "palindrome": {
-          "name": "Palindrom",
-          "summary": "Gib true aus, wenn das Wort rückwärts gleich bleibt, sonst false."
+        "fibonacci": {
+          "name": "Fibonacci",
+          "summary": "Gib die ersten Fibonacci-Zahlen aus."
         },
         "maximum": {
           "name": "Maximum",
           "summary": "Finde die größte der Zahlen."
         },
-        "binary": {
-          "name": "Binärzahl",
-          "summary": "Wandle die Zahl ins Binärsystem um."
+        "triangle": {
+          "name": "Sternendreieck",
+          "summary": "Zeichne ein Dreieck aus Sternen mit der angegebenen Höhe."
+        },
+        "leap": {
+          "name": "Schaltjahr",
+          "summary": "Gib true aus, wenn das Jahr ein Schaltjahr ist, sonst false."
         },
         "collatz": {
           "name": "Collatz-Folge",
           "summary": "Gerade Zahlen halbieren, ungerade mal 3 plus 1: Gib die Folge aus, bis sie bei 1 ankommt."
         },
-        "fizzbuzz": {
-          "name": "FizzBuzz",
-          "summary": "Zähle hoch: durch 3 teilbar heißt Fizz, durch 5 Buzz, durch beides FizzBuzz."
+        "binary": {
+          "name": "Binärzahl",
+          "summary": "Wandle die Zahl ins Binärsystem um."
         },
         "gcd": {
           "name": "Größter gemeinsamer Teiler",
           "summary": "Berechne den größten gemeinsamen Teiler der beiden Zahlen."
         },
-        "chess": {
-          "name": "Schachbrett",
-          "summary": "Zeichne ein Schachbrett aus # und . in der angegebenen Größe."
+        "vowels": {
+          "name": "Vokale zählen",
+          "summary": "Zähle, wie viele Vokale (a, e, i, o, u) im Wort stecken."
         },
-        "fibonacci": {
-          "name": "Fibonacci",
-          "summary": "Gib die ersten Fibonacci-Zahlen aus."
+        "palindrome": {
+          "name": "Palindrom",
+          "summary": "Gib true aus, wenn das Wort rückwärts gleich bleibt, sonst false."
         },
         "primes": {
           "name": "Primzahlen",
@@ -2132,6 +2140,14 @@
         "caesar": {
           "name": "Caesar-Verschlüsselung",
           "summary": "Verschiebe jeden Großbuchstaben um die angegebene Zahl im Alphabet; nach Z kommt wieder A."
+        },
+        "fizzbuzz": {
+          "name": "FizzBuzz",
+          "summary": "Zähle hoch: durch 3 teilbar heißt Fizz, durch 5 Buzz, durch beides FizzBuzz."
+        },
+        "chess": {
+          "name": "Schachbrett",
+          "summary": "Zeichne ein Schachbrett aus # und . in der angegebenen Größe."
         },
         "runs": {
           "name": "Lauflängenkodierung",
@@ -2175,7 +2191,37 @@
       },
       "you": "Du",
       "startProgram": "Ausgangsprogramm",
-      "scorecard": "Scorecard"
+      "scorecard": "Scorecard",
+      "sets": {
+        "starter": {
+          "name": "Einstieg",
+          "summary": "Von vier Zeilen bis Hello World. Für die erste Stunde."
+        },
+        "quick": {
+          "name": "Kurz zwischendurch",
+          "summary": "Drei kleine Programme für den Anfang oder das Ende der Stunde."
+        },
+        "strings": {
+          "name": "Zeichenketten",
+          "summary": "Wörter umdrehen, prüfen, verschlüsseln."
+        },
+        "numbers": {
+          "name": "Zahlen",
+          "summary": "Summen, Teiler, Folgen, Binärzahlen."
+        },
+        "conditions": {
+          "name": "Bedingungen",
+          "summary": "Verzweigungen kürzen, vom Maximum bis FizzBuzz."
+        },
+        "challenge": {
+          "name": "Herausforderung",
+          "summary": "Lange Programme für geübte Kurse."
+        },
+        "mixed": {
+          "name": "Querbeet",
+          "summary": "Von ganz kurz bis ganz lang. Für eine Doppelstunde."
+        }
+      }
     }
   },
   "settings": {
@@ -2418,7 +2464,11 @@
     "kuecheTasks": "Küchen-Aufgaben",
     "kuecheTaskEinkauf": "Gerichte hochrechnen (proportional)",
     "kuecheTaskPfanne": "Pfannenhilfe (antiproportional)",
-    "ordersPerRound": "Bestellungen pro Runde"
+    "ordersPerRound": "Bestellungen pro Runde",
+    "sets": "Schnellauswahl",
+    "setAll": "Alle Stationen",
+    "setSize_one": "{{count}} Runde · {{minutes}} min Spielzeit",
+    "setSize_other": "{{count}} Runden · {{minutes}} min Spielzeit"
   },
   "parsons": {
     "plain": "Bringe die Zeilen in die richtige Reihenfolge.",
