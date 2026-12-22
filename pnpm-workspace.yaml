@@ -5,4 +5,6 @@ minimumReleaseAgeExclude:
   - '@bitflow/*'
   - '@java-memory-playground/*'
   - '@learningmap/*'
+  # A GitHub release asset, not on npm: there is no publish date to check.
+  - '@online-ide/headless'
   - struktolab
