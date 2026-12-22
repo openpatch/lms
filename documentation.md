@@ -761,6 +761,7 @@ serves in `grades`; this table says which vorhaben a stage was built for.
 | UV | Titel | Spiel | Stationen |
 | --- | --- | --- | --- |
 | `UV-MAT-SEK1-07-01` | Rationale Zahlen | `rational` | arrange (Anordnung), order (Ordnen der Größe nach, Betrag), calculate (Grundrechenarten), signs (Vorzeichenregeln), change (Zustandsänderungen, Zeitzonen), powers (mehrere Faktoren, Potenzen, Gegenzahl), terms (Rechenreihenfolge), wall (Mal-Mauern, auch dividieren) |
+| `UV-MAT-SEK1-07-03` | Prozent- und Zinsrechnung | `prozent` | schaetzen (Anteile schätzen an Prozentstreifen, Glas, Akku, Kreis, Hunderterquadrat, verstreuten Kästchen, Rechteck im Quadrat und Punkten; Auswahl einstellbar), umwandeln (Bruch, Dezimalzahl, Prozent), prozentsatz, prozentwert, grundwert (die drei Grundaufgaben, Dreisatz oder Formel), gemischt (welche Grundaufgabe?), aenderung (Wachstumsfaktor, vermehrter und verminderter Grundwert, zwei Änderungen nacheinander), zinsen (Jahreszinsen, Kapital, Zinssatz, Monate, Zinseszins) |
 | `UV-MAT-SEK1-07-06` / `08-01` | Zufallsexperimente | `chance` | laplace (einstufig), tree (zweistufig, Pfadregeln) |
 | `UV-MAT-SEK1-08-02` | Terme mit mehreren Variablen | `terme` | build (Terme aufstellen), evaluate (Termwert, wertgleiche Terme), collect (Zusammenfassen), expand (Klammern auflösen), factor (Ausklammern), binomial (binomische Formeln), zero (Satz vom Nullprodukt), fraction (Bruchgleichungen), rearrange (Formeln umstellen), inequality (Ungleichungen) |
 | `UV-MAT-SEK1-09-01` | Quadratwurzeln und reelle Zahlen | `squareroot` | speed, numberline, classify (Zahlbereiche), simplify (Wurzelgesetze), bisect (Intervallhalbierung) |
@@ -816,6 +817,22 @@ Two things from those pages are deliberately left out: the Rechenbaum and the
 Termtyp of "Bist du fit?" Aufgabe 1, which need a tree editor rather than a term
 field. The `fraction` stage also only asks for a single excluded value, so the
 Hauptnenner shape — which excludes two — is always asked to be solved.
+
+The `prozent` stations follow the sections of the hyperbook chapter
+*Prozentrechnen* (EdM 7, Kapitel 2), so each can be played at the end of the
+lesson whose section it belongs to; the Begleitpräsentationen of the Reihe end
+on the station of the day. The numbers are drawn so that results stay
+readable: whole numbers for people, pages and mAh, at most cents for money, and
+no Prozentsatz a year-7 class would not meet. `parseNumber` reads an answer the
+way a class types it — `1 250`, `1.250`, `1250,00`, `12,5 %`, and `2.5` from an
+English keyboard. The estimating station draws the pictures of the
+Schätzspiel the Reihe opens with — glass, battery, pie, Hunderterquadrat
+(patch or scattered), rectangle in a square, dots, strip — a round passing
+through every chosen picture before one comes twice; the reveal always puts
+the estimate on a Prozentstreifen, where a share is read off. Scattered
+pictures come from a seed in the question, so the review draws the same one.
+The slider is deliberately narrower than the pictures: one as wide as the
+strip could be dragged to the coloured edge without estimating anything.
 
 ## The game with no vorhaben
 
@@ -1023,3 +1040,52 @@ across origins does.
   The server caps answer length and ignores answers it cannot parse.
 - Keep the pure logic (question generation, grading) in the handler and out of the
   components, so `check:games` can exercise it.
+
+## Golf
+
+Nine holes, each a fresh puzzle: turn a number into another, putt a ball on a
+minigolf green, rearrange letters, collect stars with a knight, transform a
+byte, and sort parcels through a queue, a stack and a list. Every command is a
+stroke, and par is the length of the shortest program, so a player can match
+par but never beat it. The default course takes 27 minutes of a 45-minute
+lesson, which leaves time for joining, the rules screens and replaying
+programs. Select individual holes for a shorter session. The clock never
+affects points.
+
+Players type space-separated commands, tap the command buttons, tap the board
+(knight) or use the arrow keys (minigolf), then submit a working program from
+the bottom bar. They can replace it with a shorter or equally short one until
+time runs out; the class record shows the shortest length. Each rules screen
+draws every command of its hole on one small before/after example (`Legend.tsx`),
+and the same legend folds out under the board while playing. For a live
+demonstration, try the number hole and show how `+1 +1 +1 +1` and `*2` both turn
+4 into 8. In the debrief the scorecard lists the shortest solution and every
+player's best with its golf name (par, bogey, …); select one and step through
+it. Par is worth 100 points minus the uniqueness bonus (0–30, default 20), and each
+stroke over par costs 12. A program that nobody else submitted at the end earns
+the bonus, so at the default a program of your own one stroke over par (88)
+beats a shared one at par (80). Players see while they play whether their
+submitted program is still unique, and there is time to find a different one of
+the same length; the scorecard marks unique programs. Case and whitespace are
+ignored, and the number commands can be written as shown (`·2`, `:2`, `−1`,
+`·(−1)`, or `×2`, `÷2` in English) or as typed (`*2`, `/2`, `-1`, `NEG`).
+
+"Par anzeigen" (every hole but the knight's, whose star counter is par)
+turns the game into one where you never know how good your program is. While
+it is off, par stays on the server — `extraForPlayer` leaves it out of a
+player's round data until the round is over — the stage says nothing about it,
+and the live score is 0 on every device, the host's included: points fall by 12
+per stroke over par, so a score on the projector would give par away. The class
+record is the only clue. Par, the shortest solution and the points all come
+with the round's end.
+
+The server builds number, letter, byte and parcel puzzles by breadth-first
+search. It skips goals that need no thought: if any shortest program gets there
+by repeating one command (`+1 +1 +1`), or on a hole above par 3 with two blocks
+of repeated commands (`QL QL QL QL FIRST`), another goal is picked. A parcel
+goal never has the cursor at the start of the list, and short parcel holes
+(par 3–4) get one parcel fewer than par. Knight puzzles mark one distinct star per jump on a legal route, so the
+star count proves the minimum. A minigolf green gets random walls and bunkers,
+and then every free square is tried as the hole until one needs exactly par
+shots. The only executable instructions are the operations in
+shared/games/golf.ts. Each program is limited to 40 commands.

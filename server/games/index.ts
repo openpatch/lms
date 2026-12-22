@@ -14,6 +14,8 @@ import spreadsheetHandler from "./spreadsheet";
 import rechnerHandler from "./rechner";
 import zuordnungHandler from "./zuordnung";
 import datenstrukturenHandler from "./datenstrukturen";
+import golfHandler from "./golf";
+import prozentHandler from "./prozent";
 
 /**
  * Server-side game handler registry.
@@ -35,4 +37,6 @@ export const gameHandlers: Record<string, GameHandler> = {
   rechner: rechnerHandler,
   zuordnung: zuordnungHandler,
   datenstrukturen: datenstrukturenHandler,
+  golf: golfHandler,
+  prozent: prozentHandler,
 };

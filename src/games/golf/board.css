@@ -1,0 +1,402 @@
+/* Golf boards. Light cards like every other stage; the game's own colour
+   (--game-*) marks the target, the cursor and whatever can be tapped. */
+
+.golf-board {
+  container-type: inline-size;
+  background: white;
+  border: 2px solid var(--color-gray-200, #e5e7eb);
+  border-radius: 1rem;
+  padding: 12px;
+}
+.golf-caption {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #6b7280;
+  margin-bottom: 6px;
+}
+.golf-target {
+  background: var(--game-50);
+  border-radius: 0.75rem;
+  padding: 8px 10px 10px;
+  margin-top: 10px;
+}
+.golf-target .golf-caption {
+  color: var(--game-ink);
+}
+.golf-check {
+  margin-left: auto;
+  background: var(--game-solid);
+  color: white;
+  border-radius: 999px;
+  padding: 1px 8px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* Parcels and letters: tiles placed absolutely, so a move slides. */
+.golf-lanes,
+.golf-letters {
+  --slot: min(13cqw, 65px);
+  --pitch: min(12cqw, 54px);
+  --size: min(10.2cqw, 44px);
+  --label: min(29cqw, 116px);
+  width: calc(var(--label) + 5 * var(--slot));
+  position: relative;
+  margin-inline: auto;
+}
+.golf-lane {
+  height: var(--pitch);
+  display: flex;
+  align-items: center;
+  background: #f3f4f6;
+  border-radius: 10px;
+  box-shadow: inset 0 0 0 2px white;
+}
+.golf-target .golf-lane {
+  background: white;
+  box-shadow: inset 0 0 0 2px var(--game-50);
+}
+.golf-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-left: 8px;
+  width: var(--label);
+  font-size: clamp(12px, 3.8cqw, 15px);
+  font-weight: 700;
+  color: #374151;
+}
+.golf-label > span:first-child {
+  color: #9ca3af;
+  font-size: 1.2em;
+}
+.golf-slot {
+  width: var(--size);
+  height: var(--size);
+  margin-inline: calc((var(--slot) - var(--size)) / 2);
+  border: 1.5px dashed #d1d5db;
+  border-radius: 8px;
+}
+.golf-tile,
+.golf-cursor {
+  position: absolute;
+  left: calc(var(--label) + (var(--x) + 0.5) * var(--slot));
+  top: calc((var(--y) + 0.5) * var(--pitch));
+  transform: translate(-50%, -50%);
+}
+.golf-tile {
+  display: grid;
+  place-items: center;
+  width: var(--size);
+  height: var(--size);
+  background: var(--paint);
+  border-radius: 8px;
+  color: #1f2937;
+  font:
+    800 calc(var(--size) * 0.52)/1 ui-monospace,
+    monospace;
+  box-shadow:
+    inset 0 -3px #0000001f,
+    0 1px 2px #0000002e;
+}
+.golf-cursor {
+  --y: 2;
+  left: calc(var(--label) + var(--x) * var(--slot));
+  background: var(--game-solid);
+  width: 3px;
+  height: calc(var(--size) + 4px);
+  border-radius: 4px;
+}
+.golf-cursor::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  top: -6px;
+  border: 5px solid transparent;
+  border-top: 7px solid var(--game-solid);
+}
+.golf-target .golf-lanes {
+  --pitch: min(9cqw, 34px);
+  --size: min(7.5cqw, 28px);
+}
+.golf-letters {
+  --label: 0px;
+  --slot: min(14cqw, 68px);
+  --size: min(12cqw, 56px);
+  width: calc(7 * var(--slot));
+  height: var(--size);
+  --pitch: var(--size);
+}
+
+/* Numbers and bytes sit side by side: now on the left, target on the right. */
+.golf-number,
+.golf-bits {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.golf-number .golf-target,
+.golf-bits .golf-target {
+  margin: 0;
+}
+.golf-number .golf-current,
+.golf-bits .golf-current {
+  padding: 8px 10px 10px;
+}
+.golf-value {
+  text-align: center;
+  font:
+    800 min(14cqw, 64px)/1.3 ui-monospace,
+    monospace;
+  color: #1f2937;
+}
+.golf-target .golf-value {
+  color: var(--game-ink);
+}
+.golf-byte {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 3px;
+}
+.golf-bit {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 3 / 4;
+  border-radius: 6px;
+  background: #f3f4f6;
+  color: #9ca3af;
+  font:
+    800 min(4.5cqw, 22px) / 1 ui-monospace,
+    monospace;
+}
+.golf-bit.on {
+  background: var(--game-solid);
+  color: white;
+  box-shadow: 0 0 8px var(--game-300);
+}
+.golf-target .golf-bit {
+  background: white;
+}
+.golf-target .golf-bit.on {
+  background: var(--game-400);
+}
+.golf-place {
+  text-align: center;
+  font:
+    600 min(2.4cqw, 11px) / 1.6 ui-monospace,
+    monospace;
+  color: #9ca3af;
+}
+.golf-decimal {
+  text-align: center;
+  font-weight: 700;
+  color: #4b5563;
+  margin-top: 4px;
+}
+
+/* Knight */
+.golf-chess {
+  width: min(100%, 340px);
+  margin-inline: auto;
+}
+.golf-stars {
+  text-align: center;
+  color: #374151;
+  font-weight: 800;
+  line-height: 28px;
+}
+.golf-stars span {
+  color: #f5b301;
+}
+.golf-square {
+  position: relative;
+  background: #fbf7f0;
+  aspect-ratio: 1;
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--game-ink);
+}
+.golf-square.dark-square {
+  background: #e5e7eb;
+}
+.golf-square:enabled {
+  box-shadow: inset 0 0 0 3px var(--game-solid);
+  background: var(--game-50);
+  cursor: pointer;
+}
+.golf-square:enabled:hover {
+  background: var(--game-200);
+}
+.golf-square:focus-visible {
+  outline: 3px solid var(--game-ink);
+  outline-offset: -5px;
+}
+.golf-square small {
+  position: absolute;
+  bottom: 1px;
+  right: 2px;
+  font: 700 10px/1 monospace;
+  color: #6b7280;
+}
+.golf-star {
+  color: #ffcd3c;
+  -webkit-text-stroke: 1px #a16207;
+}
+.golf-knight {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  width: calc(100% / 6);
+  aspect-ratio: 1;
+  pointer-events: none;
+  color: #1f2937;
+  font-size: 32px;
+  line-height: 1;
+}
+
+/* Minigolf: a mown green, wooden walls, bunkers, a hole with a flag. */
+.golf-green {
+  --cols: 7;
+  width: min(100%, 360px);
+  margin-inline: auto;
+  padding: 6px;
+  border-radius: 14px;
+  background: #6b4f35;
+  box-shadow: inset 0 -3px #0003;
+}
+.golf-field {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--cols), 1fr);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.golf-cell {
+  aspect-ratio: 1;
+  position: relative;
+  background: #8fd18f;
+}
+.golf-cell:nth-child(2n) {
+  background: #84c884;
+}
+.golf-cell.wall {
+  background: #a27b55;
+  box-shadow:
+    inset 0 3px #c39a70,
+    inset 0 -3px #7b5a3b;
+  border-radius: 3px;
+}
+.golf-cell.sand {
+  background:
+    radial-gradient(circle at 30% 40%, #fff4c9 0 18%, transparent 20%),
+    radial-gradient(circle at 70% 70%, #fff4c9 0 12%, transparent 14%), #efd88f;
+  border-radius: 40%;
+}
+.golf-hole {
+  position: absolute;
+  inset: 28%;
+  border-radius: 50%;
+  background: #1f2937;
+  box-shadow: inset 0 3px #000;
+}
+.golf-flag {
+  position: absolute;
+  left: 50%;
+  bottom: 50%;
+  width: 52%;
+  height: 90%;
+  color: var(--game-solid);
+  pointer-events: none;
+}
+.golf-ball {
+  position: absolute;
+  width: calc(100% / var(--cols) * 0.5);
+  left: calc((var(--x) + 0.5) * 100% / var(--cols));
+  top: calc((var(--y) + 0.5) * 100% / var(--rows));
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, white 0 35%, #e5e7eb 70%);
+  box-shadow: 0 2px 2px #0005;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 1;
+}
+.golf-ball.sunk {
+  transform: translate(-50%, -50%) scale(0.55);
+  opacity: 0.85;
+}
+
+/* The small pictures in the command legend. */
+.golf-mini {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+.golf-mini-tile {
+  display: inline-grid;
+  place-items: center;
+  min-width: 18px;
+  height: 20px;
+  padding-inline: 2px;
+  border-radius: 4px;
+  font:
+    800 12px/1 ui-monospace,
+    monospace;
+  color: #1f2937;
+  background: var(--paint, #f3f4f6);
+}
+.golf-mini-tile.on {
+  background: var(--game-solid);
+  color: white;
+}
+.golf-mini-lanes {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 1px 4px;
+  align-items: center;
+  font:
+    700 10px/1 ui-monospace,
+    monospace;
+  color: #9ca3af;
+}
+.golf-mini-cursor {
+  width: 2px;
+  height: 16px;
+  background: var(--game-solid);
+  border-radius: 2px;
+}
+.golf-mini .golf-green {
+  padding: 3px;
+  border-radius: 6px;
+  width: calc(var(--cols) * 18px + 6px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .golf-tile,
+  .golf-cursor,
+  .golf-knight,
+  .golf-ball {
+    transition:
+      left 0.32s ease,
+      top 0.32s ease,
+      transform 0.32s ease;
+  }
+  .golf-value {
+    animation: golf-pop 0.22s ease-out;
+  }
+}
+@keyframes golf-pop {
+  from {
+    transform: scale(0.85);
+    opacity: 0.5;
+  }
+}
+.golf-mini-lanes > .golf-mini {
+  min-height: 20px;
+}

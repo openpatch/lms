@@ -391,6 +391,202 @@
         "tickets": "An admission table: price times number of people."
       }
     },
+    "golf": {
+      "title": "Golf",
+      "description": "Nine holes for short programs: turn numbers into others, play minigolf, sort letters, move a knight, push bits and deliver parcels. Who can make par?",
+      "holes": {
+        "warmup": "Warm-up",
+        "minigolf": "Minigolf",
+        "letters": "Letter scramble",
+        "jump": "Knight practice",
+        "bits": "Bit pusher",
+        "delivery": "Parcel delivery",
+        "calculator": "Number tricks",
+        "bunker": "Sand trap",
+        "final": "Final hole"
+      },
+      "par": "Par (shortest solution)",
+      "rarity": "Unique solution bonus",
+      "list": "List",
+      "cursor": "Cursor",
+      "star": "Star",
+      "piece": "Knight",
+      "now": "Now",
+      "target": "Target",
+      "sunk": "holed",
+      "program": "Your program",
+      "strokesList": "Strokes",
+      "strokes_one": "{{count}} stroke",
+      "strokes_other": "{{count}} strokes",
+      "placeholder": {
+        "number": "e.g. ×2 +1 ÷2",
+        "word": "e.g. LEFT SWAP",
+        "knight": "e.g. C3 D5 – or tap the board",
+        "cargo": "e.g. QS QL FIRST",
+        "putt": "e.g. UP RIGHT – or arrow keys",
+        "bits": "e.g. SHL NOT INC"
+      },
+      "pause": "Pause",
+      "run": "Run",
+      "step": "Step",
+      "end": "End",
+      "undo": "Undo",
+      "clear": "Clear",
+      "status": {
+        "limit": "At most {{limit}} commands.",
+        "error": "Stroke {{n}} ({{op}}) is not possible here.",
+        "wasted": "Stroke {{n}} ({{op}}) leads back to a state you were already in – wasted strokes are not accepted.",
+        "start": "Par is {{par}} – that is how many strokes the shortest solution takes.",
+        "counting_one": "{{count}} stroke – not there yet.",
+        "counting_other": "{{count}} strokes – not there yet.",
+        "success": "Holed in {{n}} strokes: {{term}}. Submit it!",
+        "longer": "Holed in {{n}} strokes – your submitted program is already shorter.",
+        "saved": "Submitted: {{n}} strokes, {{term}}. Can you go shorter?",
+        "perfect": "You made par! It does not get any shorter.",
+        "startHidden": "Find a path as short as you can. How short it can be is revealed after the round.",
+        "successHidden": "Holed in {{n}} strokes. Submit it!",
+        "savedHidden": "Submitted: {{n}} strokes. Can it be shorter? The class record is your only clue."
+      },
+      "terms": {
+        "par": "Par",
+        "bogey": "Bogey (+1)",
+        "double": "Double bogey (+2)",
+        "over": "+{{over}} over par"
+      },
+      "submit": "Submit",
+      "submitted": "Submitted",
+      "restore": "Load submitted program ({{n}} strokes)",
+      "record": "Class record",
+      "best": "Your best",
+      "parLabel": "Par",
+      "you": "You",
+      "scorecard": "Scorecard",
+      "optimal": "Shortest solution",
+      "howTo": "How the commands work",
+      "score": "Par earns {{base}} points, each extra stroke costs 12 (at least 30 remain).",
+      "bonus": "If nobody else has exactly your sequence at the end, you get {{bonus}} bonus points – so a program of your own with one extra stroke can be worth more than a shared one.",
+      "uniqueYes": "★ Unique – nobody else has this solution so far: +{{bonus}} points.",
+      "uniqueNo": "Someone has exactly the same solution. Find a different one of the same length for +{{bonus}} points.",
+      "rulesCommon": "Every command is a stroke. A solution nobody else has earns bonus points. You can improve your solution until time runs out.",
+      "number": {
+        "summary": "Turn the starting number into the target",
+        "rules": "Turn the starting number into the target. Every intermediate result must be a whole number between −999 and 999. $t(games.golf.parInfo.{{showPar}}) $t(games.golf.rulesCommon) You have {{duration}} seconds."
+      },
+      "word": {
+        "summary": "Rearrange the letters to match the target",
+        "rules": "Put the letters in the order of the target. $t(games.golf.parInfo.{{showPar}}) $t(games.golf.rulesCommon) You have {{duration}} seconds."
+      },
+      "knight": {
+        "summary": "Collect every star with the knight",
+        "rules": "Collect every star with the knight. $t(games.golf.knightPar) $t(games.golf.rulesCommon) You have {{duration}} seconds.",
+        "legend": "The knight jumps two squares straight and one to the side – as in chess. Tap a highlighted square or type the destination, e.g. C3. Every jump is a stroke; you choose the order of the stars."
+      },
+      "cargo": {
+        "summary": "Move the parcels into the target layout",
+        "rules": "Move the parcels into the target layout. The queue gives from the front (left) and takes at the back, the stack gives and takes at the top (left), the list works at its cursor. The cursor, too, has to end up where it is in the target. $t(games.golf.parInfo.{{showPar}}) $t(games.golf.rulesCommon) You have {{duration}} seconds."
+      },
+      "putt": {
+        "summary": "Putt the ball into the hole – it rolls until something stops it",
+        "rules": "Putt the ball into the hole. It rolls until a wall, the edge or a sand trap stops it. $t(games.golf.parInfo.{{showPar}}) $t(games.golf.rulesCommon) You have {{duration}} seconds.",
+        "caption": "Green",
+        "where": "Ball on {{ball}}, hole on {{hole}}",
+        "legend": "Hits the ball in one direction. Arrow keys work too.",
+        "wall": "A wall or the edge stops the ball.",
+        "sand": "In a sand trap the ball stays put.",
+        "hole": "If the ball rolls over the hole, it drops in."
+      },
+      "bits": {
+        "summary": "Transform a byte by shifting, inverting and counting",
+        "rules": "Turn the byte into the target byte. It stays eight bits: whatever is shifted out is gone. $t(games.golf.parInfo.{{showPar}}) $t(games.golf.rulesCommon) You have {{duration}} seconds."
+      },
+      "short": {
+        "number": {
+          "plus1": "plus 1",
+          "minus1": "minus 1",
+          "times2": "times 2",
+          "times3": "times 3",
+          "div2": "halve",
+          "neg": "flip sign"
+        },
+        "word": {
+          "left": "all left",
+          "right": "all right",
+          "swap": "swap first two",
+          "rev": "reverse"
+        },
+        "cargo": {
+          "qs": "queue → stack",
+          "sq": "stack → queue",
+          "qq": "rotate queue",
+          "ql": "queue → list",
+          "sl": "stack → list",
+          "lq": "list → queue",
+          "first": "cursor to start",
+          "next": "cursor on"
+        },
+        "putt": {
+          "up": "up",
+          "down": "down",
+          "left": "left",
+          "right": "right"
+        },
+        "bits": {
+          "shl": "shift left",
+          "shr": "shift right",
+          "not": "invert all",
+          "inc": "plus 1"
+        }
+      },
+      "ops": {
+        "number": {
+          "plus1": "Adds one.",
+          "minus1": "Subtracts one.",
+          "times2": "Doubles the number. You can also type *2.",
+          "times3": "Triples the number.",
+          "div2": "Halves the number – even numbers only. You can also type /2.",
+          "neg": "Flips the sign: times (−1). You can also type NEG."
+        },
+        "word": {
+          "left": "Everything moves one place left; the first letter goes to the end.",
+          "right": "Everything moves one place right; the last letter comes to the front.",
+          "swap": "Swaps the first two letters.",
+          "rev": "Reverses the whole row."
+        },
+        "cargo": {
+          "qs": "Takes the front parcel of the queue and puts it on top of the stack.",
+          "sq": "Takes the top parcel of the stack and adds it to the back of the queue.",
+          "qq": "The front parcel of the queue goes to the back.",
+          "ql": "Takes the front parcel of the queue and inserts it into the list before the cursor.",
+          "sl": "Takes the top parcel of the stack and inserts it into the list before the cursor.",
+          "lq": "Takes the parcel right of the cursor out of the list and adds it to the back of the queue.",
+          "first": "Moves the cursor to the start of the list.",
+          "next": "Moves the cursor one parcel to the right."
+        },
+        "bits": {
+          "shl": "Shifts every bit one place left; a 0 comes in on the right. That doubles the number, as long as no 1 drops out at the front.",
+          "shr": "Shifts every bit one place right; a 0 comes in on the left. That halves the number, dropping the remainder.",
+          "not": "Flips every bit: 0 becomes 1, 1 becomes 0.",
+          "inc": "Adds one. After 255 comes 0 again."
+        }
+      },
+      "unique": "unique +{{bonus}}",
+      "label": {
+        "plus1": "+1",
+        "minus1": "−1",
+        "times2": "×2",
+        "times3": "×3",
+        "div2": "÷2",
+        "neg": "×(−1)"
+      },
+      "showPar": "Show par (off: only after the round)",
+      "parHidden": "Par – after the round",
+      "scoreHidden": "Par and points are revealed after the round.",
+      "parInfo": {
+        "true": "Par is the shortest possible solution – you see it all the time.",
+        "false": "Par is the shortest possible solution, but this time it stays secret: how short it can be is revealed after the round. The class record is your only clue."
+      },
+      "knightPar": "Par is the number of stars – every jump has to hit one."
+    },
     "example": {
       "title": "Example Game",
       "description": "A one-stage example game to test the framework.",
@@ -1726,6 +1922,142 @@
         "misses": "Misses",
         "streak": "Best streak",
         "average": "On average"
+      }
+    },
+    "prozent": {
+      "title": "Percentages",
+      "description": "Percentages as in the hyperbook: estimating on a percent strip, converting, the three basic tasks, percentage change and interest.",
+      "prompts": {
+        "umwandeln": "Which value is equal? Find it as: {{form}}",
+        "gemischt": "What is being asked for?",
+        "schaetzen_streifen": "What percentage of the bar is coloured?",
+        "schaetzen_glas": "How full is the glass?",
+        "schaetzen_akku": "How full is the battery?",
+        "schaetzen_torte": "What percentage of the circle is coloured?",
+        "schaetzen_quadrat": "What percentage of the square is coloured?",
+        "schaetzen_verstreut": "What percentage of the small squares is coloured?",
+        "schaetzen_rechteck": "What percentage of the square does the rectangle cover?",
+        "schaetzen_punkte": "What percentage of the dots is coloured?"
+      },
+      "forms": {
+        "bruch": "fraction",
+        "dezimal": "decimal",
+        "prozent": "percentage"
+      },
+      "optionLabel": "Answer {{n}}",
+      "streifenLabel": "Percent strip with a coloured share",
+      "estimateLabel": "Your estimate in percent",
+      "answerLabel": "Your answer",
+      "rulesHelpSchaetzen": "Glass, circle, dots, square … estimate what percentage is coloured. Halves, quarters and tenths help.",
+      "rulesHelpUmwandeln": "One value, three ways to write it.",
+      "rulesHelpRechnen": "Rule of three or formula – both are fine.",
+      "rulesHelpAenderung": "Increase by 15 %: q = 1.15. Decrease by 15 %: q = 0.85.",
+      "rulesHelpZinsen": "Interest is percentages: capital K, interest rate p %, interest Z.",
+      "rulesHelpGemischt": "The base G is the whole, the percentage value W the part, the rate p % the share in percent.",
+      "gesucht": {
+        "G": {
+          "symbol": "G",
+          "name": "Base"
+        },
+        "W": {
+          "symbol": "W",
+          "name": "Percentage value"
+        },
+        "p": {
+          "symbol": "p %",
+          "name": "Rate"
+        }
+      },
+      "stages": {
+        "schaetzen": {
+          "name": "Estimating on the strip",
+          "summary": "Estimate coloured shares in percent",
+          "rules": "For {{questionsPerRound}} pictures, estimate what percentage is coloured. The closer you are, the more points. You have {{duration}} seconds."
+        },
+        "umwandeln": {
+          "name": "Converting",
+          "summary": "Match fractions, decimals and percentages",
+          "rules": "For {{questionsPerRound}} values, find the equal number written another way. You have {{duration}} seconds."
+        },
+        "prozentsatz": {
+          "name": "Rate",
+          "summary": "What percentage is it? p % = W : G",
+          "rules": "Work out the rate in {{questionsPerRound}} tasks. You may use the calculator in the bar. You have {{duration}} seconds."
+        },
+        "prozentwert": {
+          "name": "Percentage value",
+          "summary": "How much is p % of G? W = G · p %",
+          "rules": "Work out the percentage value in {{questionsPerRound}} tasks. You may use the calculator in the bar. You have {{duration}} seconds."
+        },
+        "grundwert": {
+          "name": "Base",
+          "summary": "How big is the whole? G = W : p %",
+          "rules": "Work out the base in {{questionsPerRound}} tasks. You may use the calculator in the bar. You have {{duration}} seconds."
+        },
+        "gemischt": {
+          "name": "Mixed: which basic task?",
+          "summary": "Base, percentage value or rate?",
+          "rules": "For {{questionsPerRound}} tasks, decide which quantity is asked for. No calculating needed. You have {{duration}} seconds."
+        },
+        "aenderung": {
+          "name": "Percentage change",
+          "summary": "Growth factor, new and old value",
+          "rules": "Solve {{questionsPerRound}} tasks on increase and decrease. Use the growth factor q. You may use the calculator. You have {{duration}} seconds."
+        },
+        "zinsen": {
+          "name": "Interest",
+          "summary": "Annual interest, capital, rate, months and compound interest",
+          "rules": "Solve {{questionsPerRound}} interest tasks. Give amounts of money to the cent. You may use the calculator. You have {{duration}} seconds."
+        }
+      },
+      "texts": {
+        "satz": {
+          "rad": "{{w}} of {{g}} pupils in the year group cycle to school. What percentage is that?",
+          "muesli": "{{g}} g of muesli contain {{w}} g of sugar. What percentage of sugar is that?",
+          "handy": "A phone costs €{{g}}. On offer you save €{{w}}. What percentage discount is that?",
+          "akku": "A battery holds {{g}} mAh. There are {{w}} mAh left. What percentage does the display show?"
+        },
+        "wert": {
+          "fahrrad": "A bike costs €{{g}}. There is a {{p}} % discount. How many euros do you save?",
+          "lose": "A raffle has {{g}} tickets, {{p}} % of them win. How many winning tickets are there?",
+          "saft": "A drink is {{p}} % fruit. How many ml of fruit are in {{g}} ml?",
+          "bus": "{{p}} % of the {{g}} pupils of a school come by bus. How many pupils is that?"
+        },
+        "grund": {
+          "akku": "A phone shows {{p}} %. There are {{w}} mAh left in the battery. How many mAh fit into the full battery?",
+          "buch": "Lukas has read {{w}} pages, that is {{p}} % of the book. How many pages does the book have?",
+          "rabatt": "With a {{p}} % discount you save €{{w}}. How many euros did it cost before?",
+          "rad": "{{w}} pupils cycle to school, that is {{p}} % of the school. How many pupils does the school have?"
+        },
+        "aenderung": {
+          "faktor_plus": "A price rises by {{p}} %. Which growth factor q do you use?",
+          "faktor_minus": "A price falls by {{p}} %. Which growth factor q do you use?",
+          "neu_plus": "A rent of €{{g}} rises by {{p}} %. What is the new rent?",
+          "neu_minus": "A jacket costs €{{g}}. In the sale there is a {{p}} % discount. What does it cost now?",
+          "alt_plus": "After a rise of {{p}} %, a monthly ticket costs €{{w}}. What did it cost before?",
+          "alt_minus": "After a {{p}} % discount, a game costs €{{w}}. What did it cost before?",
+          "kette": "A price of €{{g}} first rises by {{p1}} % and then falls by {{p2}} %. What is it in the end?"
+        },
+        "zinsen": {
+          "jahreszins": "€{{k}} stay in a savings account for one year at {{p}} %. How many euros of interest are paid?",
+          "kapital": "At an interest rate of {{p}} %, one year brings €{{z}} of interest. How big was the capital?",
+          "zinssatz": "€{{k}} earn €{{z}} of interest in one year. What is the interest rate?",
+          "monate": "€{{k}} are invested for {{m}} months at {{p}} %. How many euros of interest are paid?",
+          "zinseszins": "€{{k}} are invested for {{n}} years at {{p}} %, and the interest earns interest too. How many euros are in the account at the end?"
+        }
+      },
+      "settings": {
+        "formen": "Pictures to estimate"
+      },
+      "formen": {
+        "streifen": "Percent bar",
+        "glas": "Glass",
+        "akku": "Battery",
+        "torte": "Circle",
+        "quadrat": "Patch in the hundred square",
+        "verstreut": "Scattered squares",
+        "rechteck": "Rectangle in a square",
+        "punkte": "Dots"
       }
     }
   },

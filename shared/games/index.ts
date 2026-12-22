@@ -15,6 +15,8 @@ import { spreadsheetSpec } from "./spreadsheet";
 import { rechnerSpec } from "./rechner";
 import { zuordnungSpec } from "./zuordnung";
 import { datenstrukturenSpec } from "./datenstrukturen";
+import { golfSpec } from "./golf";
+import { prozentSpec } from "./prozent";
 
 /**
  * Every mini game known to client and server. Adding a game means adding its
@@ -37,6 +39,8 @@ export const gameSpecs: Record<string, GameSpec> = {
   rechner: rechnerSpec,
   zuordnung: zuordnungSpec,
   datenstrukturen: datenstrukturenSpec,
+  golf: golfSpec,
+  prozent: prozentSpec,
 };
 
 export function getGameSpec(id: string): GameSpec | undefined {

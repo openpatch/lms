@@ -391,6 +391,202 @@
         "tickets": "Eine Eintrittstabelle: Preis mal Personenzahl."
       }
     },
+    "golf": {
+      "title": "Golf",
+      "description": "Neun Bahnen für kurze Programme: Zahlen umrechnen, Minigolf spielen, Buchstaben sortieren, den Springer ziehen, Bits schubsen und Pakete verteilen. Wer schafft Par?",
+      "holes": {
+        "warmup": "Aufwärmen",
+        "minigolf": "Minigolf",
+        "letters": "Buchstabensalat",
+        "jump": "Springertraining",
+        "bits": "Bitschubser",
+        "delivery": "Paketdienst",
+        "calculator": "Rechentricks",
+        "bunker": "Sandbunker",
+        "final": "Finale"
+      },
+      "par": "Par (kürzeste Lösung)",
+      "rarity": "Bonus für einzigartige Lösungen",
+      "list": "Liste",
+      "cursor": "Cursor",
+      "star": "Stern",
+      "piece": "Springer",
+      "now": "Jetzt",
+      "target": "Ziel",
+      "sunk": "eingelocht",
+      "program": "Dein Programm",
+      "strokesList": "Schläge",
+      "strokes_one": "{{count}} Schlag",
+      "strokes_other": "{{count}} Schläge",
+      "placeholder": {
+        "number": "z. B. ·2 +1 :2",
+        "word": "z. B. LEFT SWAP",
+        "knight": "z. B. C3 D5 – oder aufs Brett tippen",
+        "cargo": "z. B. QS QL FIRST",
+        "putt": "z. B. UP RIGHT – oder Pfeiltasten",
+        "bits": "z. B. SHL NOT INC"
+      },
+      "pause": "Pause",
+      "run": "Abspielen",
+      "step": "Schritt",
+      "end": "Zum Ende",
+      "undo": "Zurück",
+      "clear": "Leeren",
+      "status": {
+        "limit": "Höchstens {{limit}} Befehle.",
+        "error": "Schlag {{n}} ({{op}}) geht hier nicht.",
+        "wasted": "Schlag {{n}} ({{op}}) führt in einen Zustand, in dem du schon warst – verschwendete Schläge werden nicht angenommen.",
+        "start": "Par ist {{par}} – so viele Schläge braucht die kürzeste Lösung.",
+        "counting_one": "{{count}} Schlag – noch nicht im Ziel.",
+        "counting_other": "{{count}} Schläge – noch nicht im Ziel.",
+        "success": "Im Ziel mit {{n}} Schlägen: {{term}}. Jetzt einreichen!",
+        "longer": "Im Ziel mit {{n}} Schlägen – deine eingereichte Lösung ist schon kürzer.",
+        "saved": "Eingereicht: {{n}} Schläge, {{term}}. Schaffst du es kürzer?",
+        "perfect": "Par gespielt! Kürzer geht es nicht.",
+        "startHidden": "Finde einen möglichst kurzen Weg. Wie kurz es geht, erfährst du erst nach der Runde.",
+        "successHidden": "Im Ziel mit {{n}} Schlägen. Jetzt einreichen!",
+        "savedHidden": "Eingereicht: {{n}} Schläge. Ob es kürzer geht? Der Kursrekord ist dein einziger Hinweis."
+      },
+      "terms": {
+        "par": "Par",
+        "bogey": "Bogey (+1)",
+        "double": "Doppel-Bogey (+2)",
+        "over": "+{{over}} über Par"
+      },
+      "submit": "Einreichen",
+      "submitted": "Eingereicht",
+      "restore": "Eingereichte Lösung laden ({{n}} Schläge)",
+      "record": "Kursrekord",
+      "best": "Dein Rekord",
+      "parLabel": "Par",
+      "you": "Du",
+      "scorecard": "Scorecard",
+      "optimal": "Kürzeste Lösung",
+      "howTo": "So funktionieren die Befehle",
+      "score": "Par bringt {{base}} Punkte, jeder Schlag mehr kostet 12 (mindestens 30 bleiben).",
+      "bonus": "Hat am Ende niemand sonst genau deine Befehlsfolge, gibt es {{bonus}} Bonuspunkte dazu – eine eigene Lösung mit einem Schlag mehr kann also mehr wert sein als eine geteilte.",
+      "uniqueYes": "★ Einzigartig – bisher hat niemand sonst diese Lösung: +{{bonus}} Punkte.",
+      "uniqueNo": "Jemand hat genau dieselbe Lösung. Finde eine andere, gleich lange für +{{bonus}} Punkte.",
+      "rulesCommon": "Jeder Befehl ist ein Schlag. Eine Lösung, die sonst niemand hat, bringt Bonuspunkte. Du kannst deine Lösung bis zum Schluss verbessern.",
+      "number": {
+        "summary": "Rechne die Startzahl in die Zielzahl um",
+        "rules": "Rechne die Startzahl in die Zielzahl um. Jedes Zwischenergebnis muss eine ganze Zahl zwischen −999 und 999 sein. $t(games.golf.parInfo.{{showPar}}) $t(games.golf.rulesCommon) Du hast {{duration}} Sekunden."
+      },
+      "word": {
+        "summary": "Bringe die Buchstaben in die Zielreihenfolge",
+        "rules": "Bringe die Buchstaben in die Reihenfolge des Ziels. $t(games.golf.parInfo.{{showPar}}) $t(games.golf.rulesCommon) Du hast {{duration}} Sekunden."
+      },
+      "knight": {
+        "summary": "Sammle mit dem Springer alle Sterne",
+        "rules": "Sammle mit dem Springer alle Sterne ein. $t(games.golf.knightPar) $t(games.golf.rulesCommon) Du hast {{duration}} Sekunden.",
+        "legend": "Der Springer springt zwei Felder geradeaus und eins zur Seite – wie beim Schach. Tippe auf ein markiertes Feld oder schreibe das Zielfeld auf, z. B. C3. Jeder Sprung ist ein Schlag, die Reihenfolge der Sterne bestimmst du."
+      },
+      "cargo": {
+        "summary": "Verteile die Pakete wie im Zielbild",
+        "rules": "Bringe die Pakete in die Anordnung des Ziels. Die Queue gibt vorne (links) ab und nimmt hinten an, der Stack gibt und nimmt oben (links), die Liste arbeitet am Cursor. Auch der Cursor muss am Ende dort stehen, wo er im Ziel steht. $t(games.golf.parInfo.{{showPar}}) $t(games.golf.rulesCommon) Du hast {{duration}} Sekunden."
+      },
+      "putt": {
+        "summary": "Spiele den Ball ins Loch – er rollt, bis ihn etwas stoppt",
+        "rules": "Spiele den Ball ins Loch. Er rollt, bis ihn eine Wand, der Rand oder ein Sandbunker stoppt. $t(games.golf.parInfo.{{showPar}}) $t(games.golf.rulesCommon) Du hast {{duration}} Sekunden.",
+        "caption": "Grün",
+        "where": "Ball auf {{ball}}, Loch auf {{hole}}",
+        "legend": "Schlägt den Ball in eine Richtung. Die Pfeiltasten gehen auch.",
+        "wall": "Eine Wand oder der Rand hält den Ball an.",
+        "sand": "Im Sandbunker bleibt der Ball liegen.",
+        "hole": "Rollt der Ball über das Loch, fällt er hinein."
+      },
+      "bits": {
+        "summary": "Verwandle ein Byte durch Schieben, Umkehren und Zählen",
+        "rules": "Verwandle das Byte in das Ziel-Byte. Es bleibt bei acht Bits: was hinausgeschoben wird, ist weg. $t(games.golf.parInfo.{{showPar}}) $t(games.golf.rulesCommon) Du hast {{duration}} Sekunden."
+      },
+      "short": {
+        "number": {
+          "plus1": "plus 1",
+          "minus1": "minus 1",
+          "times2": "mal 2",
+          "times3": "mal 3",
+          "div2": "durch 2",
+          "neg": "Vorzeichen"
+        },
+        "word": {
+          "left": "alle nach links",
+          "right": "alle nach rechts",
+          "swap": "erste zwei tauschen",
+          "rev": "umdrehen"
+        },
+        "cargo": {
+          "qs": "Queue → Stack",
+          "sq": "Stack → Queue",
+          "qq": "Queue rotieren",
+          "ql": "Queue → Liste",
+          "sl": "Stack → Liste",
+          "lq": "Liste → Queue",
+          "first": "Cursor an den Anfang",
+          "next": "Cursor weiter"
+        },
+        "putt": {
+          "up": "nach oben",
+          "down": "nach unten",
+          "left": "nach links",
+          "right": "nach rechts"
+        },
+        "bits": {
+          "shl": "nach links schieben",
+          "shr": "nach rechts schieben",
+          "not": "alle umkehren",
+          "inc": "plus 1"
+        }
+      },
+      "ops": {
+        "number": {
+          "plus1": "Zählt eins dazu.",
+          "minus1": "Zieht eins ab.",
+          "times2": "Verdoppelt die Zahl. Getippt geht auch *2.",
+          "times3": "Verdreifacht die Zahl.",
+          "div2": "Halbiert die Zahl – nur bei geraden Zahlen. Getippt geht auch /2.",
+          "neg": "Wechselt das Vorzeichen: mal (−1). Getippt geht auch NEG."
+        },
+        "word": {
+          "left": "Alle rücken eine Stelle nach links, der erste Buchstabe wandert ans Ende.",
+          "right": "Alle rücken eine Stelle nach rechts, der letzte Buchstabe kommt nach vorn.",
+          "swap": "Tauscht die ersten beiden Buchstaben.",
+          "rev": "Dreht die ganze Reihe um."
+        },
+        "cargo": {
+          "qs": "Nimmt das vorderste Paket der Queue und legt es oben auf den Stack.",
+          "sq": "Nimmt das oberste Paket vom Stack und stellt es hinten an die Queue.",
+          "qq": "Das vorderste Paket der Queue stellt sich hinten wieder an.",
+          "ql": "Nimmt das vorderste Paket der Queue und fügt es in der Liste vor dem Cursor ein.",
+          "sl": "Nimmt das oberste Paket vom Stack und fügt es in der Liste vor dem Cursor ein.",
+          "lq": "Nimmt das Paket rechts vom Cursor aus der Liste und stellt es hinten an die Queue.",
+          "first": "Setzt den Cursor an den Anfang der Liste.",
+          "next": "Rückt den Cursor ein Paket nach rechts."
+        },
+        "bits": {
+          "shl": "Schiebt alle Bits eine Stelle nach links, rechts kommt eine 0 nach. Das verdoppelt die Zahl, solange vorne keine 1 herausfällt.",
+          "shr": "Schiebt alle Bits eine Stelle nach rechts, links kommt eine 0 nach. Das halbiert die Zahl, der Rest fällt weg.",
+          "not": "Kehrt jedes Bit um: aus 0 wird 1, aus 1 wird 0.",
+          "inc": "Zählt eins dazu. Nach 255 kommt wieder 0."
+        }
+      },
+      "unique": "einzigartig +{{bonus}}",
+      "label": {
+        "plus1": "+1",
+        "minus1": "−1",
+        "times2": "·2",
+        "times3": "·3",
+        "div2": ":2",
+        "neg": "·(−1)"
+      },
+      "showPar": "Par anzeigen (aus: erst nach der Runde)",
+      "parHidden": "Par – nach der Runde",
+      "scoreHidden": "Par und Punkte siehst du erst nach der Runde.",
+      "parInfo": {
+        "true": "Par ist die kürzestmögliche Lösung – du siehst es die ganze Zeit.",
+        "false": "Par ist die kürzestmögliche Lösung, aber diesmal bleibt es geheim: Wie kurz es geht, erfährst du erst nach der Runde. Der Kursrekord ist dein einziger Hinweis."
+      },
+      "knightPar": "Par ist die Zahl der Sterne – jeder Sprung muss einen treffen."
+    },
     "example": {
       "title": "Beispielspiel",
       "description": "Ein Beispielspiel mit einer Station zum Testen des Frameworks.",
@@ -1726,6 +1922,142 @@
         "misses": "Daneben",
         "streak": "Beste Serie",
         "average": "Im Schnitt"
+      }
+    },
+    "prozent": {
+      "title": "Prozente",
+      "description": "Prozentrechnung wie im Hyperbook: schätzen am Prozentstreifen, umwandeln, die drei Grundaufgaben, prozentuale Änderungen und Zinsen.",
+      "prompts": {
+        "umwandeln": "Welcher Wert ist gleich groß? Gesucht ist: {{form}}",
+        "gemischt": "Was ist gesucht?",
+        "schaetzen_streifen": "Wie viel Prozent des Streifens sind gefärbt?",
+        "schaetzen_glas": "Wie voll ist das Glas?",
+        "schaetzen_akku": "Wie voll ist der Akku?",
+        "schaetzen_torte": "Wie viel Prozent des Kreises sind gefärbt?",
+        "schaetzen_quadrat": "Wie viel Prozent des Quadrats sind gefärbt?",
+        "schaetzen_verstreut": "Wie viel Prozent der Kästchen sind gefärbt?",
+        "schaetzen_rechteck": "Wie viel Prozent des Quadrats nimmt das Rechteck ein?",
+        "schaetzen_punkte": "Wie viel Prozent der Punkte sind gefärbt?"
+      },
+      "forms": {
+        "bruch": "Bruch",
+        "dezimal": "Dezimalzahl",
+        "prozent": "Prozent"
+      },
+      "optionLabel": "Antwort {{n}}",
+      "streifenLabel": "Prozentstreifen mit gefärbtem Anteil",
+      "estimateLabel": "Deine Schätzung in Prozent",
+      "answerLabel": "Deine Antwort",
+      "rulesHelpSchaetzen": "Glas, Kreis, Punkte, Quadrat … Schätze, wie viel Prozent gefärbt sind. Halbe, Viertel und Zehntel helfen.",
+      "rulesHelpUmwandeln": "Ein Wert, drei Schreibweisen.",
+      "rulesHelpRechnen": "Mit dem Dreisatz oder mit der Formel – beides ist richtig.",
+      "rulesHelpAenderung": "Zunahme um 15 %: q = 1,15. Abnahme um 15 %: q = 0,85.",
+      "rulesHelpZinsen": "Zinsrechnung ist Prozentrechnung: Kapital K, Zinssatz p %, Zinsen Z.",
+      "rulesHelpGemischt": "Grundwert G ist das Ganze, Prozentwert W der Teil, Prozentsatz p % der Anteil in Prozent.",
+      "gesucht": {
+        "G": {
+          "symbol": "G",
+          "name": "Grundwert"
+        },
+        "W": {
+          "symbol": "W",
+          "name": "Prozentwert"
+        },
+        "p": {
+          "symbol": "p %",
+          "name": "Prozentsatz"
+        }
+      },
+      "stages": {
+        "schaetzen": {
+          "name": "Schätzen am Prozentstreifen",
+          "summary": "Gefärbte Anteile in Prozent schätzen",
+          "rules": "Schätze bei {{questionsPerRound}} Bildern, wie viel Prozent gefärbt sind. Je näher du dran bist, desto mehr Punkte. Du hast {{duration}} Sekunden."
+        },
+        "umwandeln": {
+          "name": "Umwandeln",
+          "summary": "Bruch, Dezimalzahl und Prozent zuordnen",
+          "rules": "Finde bei {{questionsPerRound}} Werten die gleich große Zahl in einer anderen Schreibweise. Du hast {{duration}} Sekunden."
+        },
+        "prozentsatz": {
+          "name": "Prozentsatz",
+          "summary": "Wie viel Prozent sind das? p % = W : G",
+          "rules": "Berechne bei {{questionsPerRound}} Aufgaben den Prozentsatz. Du darfst den Taschenrechner in der Leiste nutzen. Du hast {{duration}} Sekunden."
+        },
+        "prozentwert": {
+          "name": "Prozentwert",
+          "summary": "Wie viel sind p % von G? W = G · p %",
+          "rules": "Berechne bei {{questionsPerRound}} Aufgaben den Prozentwert. Du darfst den Taschenrechner in der Leiste nutzen. Du hast {{duration}} Sekunden."
+        },
+        "grundwert": {
+          "name": "Grundwert",
+          "summary": "Wie groß ist das Ganze? G = W : p %",
+          "rules": "Berechne bei {{questionsPerRound}} Aufgaben den Grundwert. Du darfst den Taschenrechner in der Leiste nutzen. Du hast {{duration}} Sekunden."
+        },
+        "gemischt": {
+          "name": "Gemischt: Welche Grundaufgabe?",
+          "summary": "Grundwert, Prozentwert oder Prozentsatz gesucht?",
+          "rules": "Entscheide bei {{questionsPerRound}} Aufgaben, welche Größe gesucht ist. Du musst nicht rechnen. Du hast {{duration}} Sekunden."
+        },
+        "aenderung": {
+          "name": "Prozentuale Änderungen",
+          "summary": "Wachstumsfaktor, neuer und alter Wert",
+          "rules": "Löse {{questionsPerRound}} Aufgaben zu Zunahme und Abnahme. Rechne mit dem Wachstumsfaktor q. Du darfst den Taschenrechner nutzen. Du hast {{duration}} Sekunden."
+        },
+        "zinsen": {
+          "name": "Zinsen",
+          "summary": "Jahreszinsen, Kapital, Zinssatz, Monate und Zinseszins",
+          "rules": "Löse {{questionsPerRound}} Aufgaben zur Zinsrechnung. Gib Geldbeträge auf den Cent genau an. Du darfst den Taschenrechner nutzen. Du hast {{duration}} Sekunden."
+        }
+      },
+      "texts": {
+        "satz": {
+          "rad": "{{w}} von {{g}} Kindern der Jahrgangsstufe kommen mit dem Rad. Wie viel Prozent sind das?",
+          "muesli": "In {{g}} g Müsli stecken {{w}} g Zucker. Wie viel Prozent Zucker sind das?",
+          "handy": "Ein Handy kostet {{g}} €. Im Angebot sparst du {{w}} €. Wie viel Prozent Rabatt sind das?",
+          "akku": "Ein Akku fasst {{g}} mAh. Gerade sind noch {{w}} mAh darin. Wie viel Prozent zeigt die Anzeige?"
+        },
+        "wert": {
+          "fahrrad": "Ein Fahrrad kostet {{g}} €. Es gibt {{p}} % Rabatt. Wie viel Euro sparst du?",
+          "lose": "Bei einer Tombola gibt es {{g}} Lose, {{p}} % davon gewinnen. Wie viele Gewinnlose sind das?",
+          "saft": "Ein Getränk hat {{p}} % Fruchtanteil. Wie viel ml Frucht stecken in {{g}} ml?",
+          "bus": "{{p}} % der {{g}} Kinder einer Schule kommen mit dem Bus. Wie viele Kinder sind das?"
+        },
+        "grund": {
+          "akku": "Ein Handy zeigt {{p}} %. Im Akku sind noch {{w}} mAh. Wie viel mAh passen in den vollen Akku?",
+          "buch": "Lukas hat {{w}} Seiten gelesen, das sind {{p}} % des Buchs. Wie viele Seiten hat das Buch?",
+          "rabatt": "Mit {{p}} % Rabatt sparst du {{w}} €. Wie viel Euro hat die Ware vorher gekostet?",
+          "rad": "{{w}} Kinder kommen mit dem Rad, das sind {{p}} % der Schule. Wie viele Kinder hat die Schule?"
+        },
+        "aenderung": {
+          "faktor_plus": "Ein Preis steigt um {{p}} %. Mit welchem Wachstumsfaktor q rechnest du?",
+          "faktor_minus": "Ein Preis sinkt um {{p}} %. Mit welchem Wachstumsfaktor q rechnest du?",
+          "neu_plus": "Die Miete von {{g}} € steigt um {{p}} %. Wie hoch ist die neue Miete?",
+          "neu_minus": "Eine Jacke kostet {{g}} €. Im Schlussverkauf gibt es {{p}} % Rabatt. Was kostet sie jetzt?",
+          "alt_plus": "Nach einer Erhöhung um {{p}} % kostet eine Monatskarte {{w}} €. Was hat sie vorher gekostet?",
+          "alt_minus": "Nach {{p}} % Rabatt kostet ein Spiel noch {{w}} €. Was hat es vorher gekostet?",
+          "kette": "Ein Preis von {{g}} € steigt erst um {{p1}} % und sinkt dann um {{p2}} %. Wie hoch ist er am Ende?"
+        },
+        "zinsen": {
+          "jahreszins": "{{k}} € liegen ein Jahr lang zu {{p}} % auf dem Sparkonto. Wie viel Euro Zinsen gibt es?",
+          "kapital": "Bei einem Zinssatz von {{p}} % gibt es nach einem Jahr {{z}} € Zinsen. Wie groß war das Kapital?",
+          "zinssatz": "{{k}} € bringen in einem Jahr {{z}} € Zinsen. Wie hoch ist der Zinssatz?",
+          "monate": "{{k}} € werden {{m}} Monate lang zu {{p}} % angelegt. Wie viel Euro Zinsen gibt es?",
+          "zinseszins": "{{k}} € werden {{n}} Jahre lang zu {{p}} % angelegt, die Zinsen werden mitverzinst. Wie viel Euro sind am Ende auf dem Konto?"
+        }
+      },
+      "settings": {
+        "formen": "Bilder zum Schätzen"
+      },
+      "formen": {
+        "streifen": "Prozentstreifen",
+        "glas": "Glas",
+        "akku": "Akku",
+        "torte": "Kreis",
+        "quadrat": "Fleck im Hunderterquadrat",
+        "verstreut": "Verstreute Kästchen",
+        "rechteck": "Rechteck im Quadrat",
+        "punkte": "Punkte"
       }
     }
   },

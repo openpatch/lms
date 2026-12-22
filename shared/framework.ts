@@ -35,6 +35,8 @@ export type SettingsField =
       default: number;
       /** Suffix shown next to the value in the host UI, e.g. "s". */
       unit?: string;
+      /** A translation key for the suffix, for units that are words ("pts"). */
+      unitKey?: string;
     }
   | {
       type: "toggle";

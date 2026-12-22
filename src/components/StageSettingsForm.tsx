@@ -192,7 +192,7 @@ function Field({ field, value, onChange }: FieldProps) {
       />
       <span className="text-sm text-gray-500">
         {Number(value)}
-        {field.unit ?? ""}
+        {field.unitKey ? " " + t(field.unitKey) : (field.unit ?? "")}
       </span>
     </div>
   );
